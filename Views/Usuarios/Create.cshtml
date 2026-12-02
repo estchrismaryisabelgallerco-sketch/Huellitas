@@ -1,121 +1,117 @@
-
 @model Huellitas.ViewModels.CrearUsuarioViewModel
 
 @{
     ViewData["Title"] = "Registrar usuario";
 }
 
-<div class="container mt-4">
+<div class="module-page module-page--form">
 
-    <div class="row justify-content-center">
-        <div class="col-md-7 col-lg-6">
+    <div class="module-header">
+        <h1>Registrar nuevo usuario</h1>
 
-            <div class="card shadow">
+        <p>
+            Registra una cuenta para el personal de HUELLITAS
+            y asigna el rol correspondiente.
+        </p>
+    </div>
 
-                <div class="card-header bg-primary text-white">
-                    <h4 class="mb-0">Registrar nuevo usuario</h4>
+    <div class="module-card">
+        <div class="module-card-body">
+
+            <form class="module-form"
+                  asp-controller="Usuarios"
+                  asp-action="Create"
+                  method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
                 </div>
 
-                <div class="card-body p-4">
+                <div class="module-form-grid">
 
-                    <p class="text-muted mb-4">
-                        Registra una cuenta para el personal de HUELLITAS
-                        y asigna el rol correspondiente.
-                    </p>
+                    <div class="module-form-field module-form-field--full">
 
-                    <form asp-controller="Usuarios"
-                          asp-action="Create"
-                          method="post">
+                        <label asp-for="Email"
+                               class="form-label">
+                            Correo electrónico
+                        </label>
 
-                        <div asp-validation-summary="ModelOnly"
-                             class="text-danger mb-3">
-                        </div>
+                        <input asp-for="Email"
+                               class="form-control"
+                               placeholder="usuario@correo.com"
+                               autocomplete="username" />
 
-                        <div class="mb-3">
+                        <span asp-validation-for="Email"
+                              class="text-danger">
+                        </span>
 
-                            <label asp-for="Email"
-                                   class="form-label">
-                                Correo electrónico
-                            </label>
+                    </div>
 
-                            <input asp-for="Email"
-                                   class="form-control"
-                                   placeholder="usuario@correo.com"
-                                   autocomplete="username" />
+                    <div class="module-form-field module-form-field--full">
 
-                            <span asp-validation-for="Email"
-                                  class="text-danger">
-                            </span>
+                        <label asp-for="Password"
+                               class="form-label">
+                            Contraseña
+                        </label>
 
-                        </div>
+                        <input asp-for="Password"
+                               class="form-control"
+                               placeholder="Mínimo 8 caracteres"
+                               autocomplete="new-password" />
 
-                        <div class="mb-3">
+                        <span asp-validation-for="Password"
+                              class="text-danger">
+                        </span>
 
-                            <label asp-for="Password"
-                                   class="form-label">
-                                Contraseña
-                            </label>
+                    </div>
 
-                            <input asp-for="Password"
-                                   class="form-control"
-                                   placeholder="Mínimo 8 caracteres"
-                                   autocomplete="new-password" />
+                    <div class="module-form-field module-form-field--full">
 
-                            <span asp-validation-for="Password"
-                                  class="text-danger">
-                            </span>
+                        <label asp-for="Rol"
+                               class="form-label">
+                            Rol del usuario
+                        </label>
 
-                        </div>
+                        <select asp-for="Rol"
+                                class="form-select">
 
-                        <div class="mb-4">
+                            <option value="">
+                                Selecciona un rol
+                            </option>
 
-                            <label asp-for="Rol"
-                                   class="form-label">
-                                Rol del usuario
-                            </label>
-
-                            <select asp-for="Rol"
-                                    class="form-select">
-
-                                <option value="">
-                                    Selecciona un rol
+                            @foreach (var rol in ViewBag.Roles)
+                            {
+                                <option value="@rol">
+                                    @rol
                                 </option>
+                            }
 
-                                @foreach (var rol in ViewBag.Roles)
-                                {
-                                    <option value="@rol">
-                                        @rol
-                                    </option>
-                                }
+                        </select>
 
-                            </select>
+                        <span asp-validation-for="Rol"
+                              class="text-danger">
+                        </span>
 
-                            <span asp-validation-for="Rol"
-                                  class="text-danger">
-                            </span>
-
-                        </div>
-
-                        <div class="d-grid gap-2">
-
-                            <button type="submit"
-                                    class="btn btn-primary">
-                                Registrar usuario
-                            </button>
-
-                            <a asp-controller="Home"
-                               asp-action="Index"
-                               class="btn btn-outline-secondary">
-                                Volver al inicio
-                            </a>
-
-                        </div>
-
-                    </form>
+                    </div>
 
                 </div>
 
-            </div>
+                <div class="module-form-actions">
+
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Volver al inicio
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Registrar usuario
+                    </button>
+
+                </div>
+
+            </form>
 
         </div>
     </div>

@@ -1,4 +1,3 @@
-
 @using System.Text.Json
 
 @{
@@ -29,37 +28,34 @@
         ViewBag.DatosDiagnosticos as int[] ?? Array.Empty<int>();
 }
 
-<div class="container-fluid py-4">
+<div class="module-page">
 
     <!-- ENCABEZADO -->
-    <div class="p-4 p-md-5 mb-4 text-white rounded-4 shadow"
-         style="background: linear-gradient(120deg, #176B5B, #239B82);">
+    <div class="module-header module-header--split">
 
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
-            <div>
-                <h1 class="display-6 fw-bold">
-                    Dashboard estadístico
-                </h1>
+        <div>
+            <h1>Dashboard estadístico</h1>
 
-                <p class="fs-5 mb-0">
-                    Panel de control administrativo de Huellitas
-                </p>
+            <p>
+                Panel de control administrativo de Huellitas
+            </p>
 
-                <p class="mt-2 mb-0">
-                    Información estadística obtenida directamente de MariaDB.
-                </p>
-            </div>
-
-            <span class="badge bg-light text-success fs-6 px-3 py-2">
-                Administrador
-            </span>
+            <p>
+                Información estadística obtenida directamente de MariaDB.
+            </p>
         </div>
+
+        <span class="badge bg-light text-success fs-6 px-3 py-2">
+            Administrador
+        </span>
+
     </div>
 
     <!-- INDICADORES GENERALES -->
-    <div class="mb-3">
-        <h2 class="h4 fw-bold mb-1">Indicadores generales</h2>
-        <p class="text-muted mb-0">
+    <div class="module-header">
+        <h2>Indicadores generales</h2>
+
+        <p>
             Resumen de los registros del sistema.
         </p>
     </div>
@@ -67,8 +63,8 @@
     <div class="row g-3 mb-5">
 
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-4">
+            <div class="module-card h-100">
+                <div class="module-card-body p-4">
                     <div class="text-muted mb-2">Propietarios</div>
                     <h2 class="fw-bold mb-0">@ViewBag.TotalPropietarios</h2>
                     <small class="text-muted">Propietarios registrados</small>
@@ -77,8 +73,8 @@
         </div>
 
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-4">
+            <div class="module-card h-100">
+                <div class="module-card-body p-4">
                     <div class="text-muted mb-2">Mascotas</div>
                     <h2 class="fw-bold mb-0">@ViewBag.TotalMascotas</h2>
                     <small class="text-muted">Mascotas registradas</small>
@@ -87,8 +83,8 @@
         </div>
 
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-4">
+            <div class="module-card h-100">
+                <div class="module-card-body p-4">
                     <div class="text-muted mb-2">Citas</div>
                     <h2 class="fw-bold mb-0">@ViewBag.TotalCitas</h2>
                     <small class="text-muted">Citas registradas</small>
@@ -97,8 +93,8 @@
         </div>
 
         <div class="col-12 col-sm-6 col-xl-3">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-4">
+            <div class="module-card h-100">
+                <div class="module-card-body p-4">
                     <div class="text-muted mb-2">Consultas</div>
                     <h2 class="fw-bold mb-0">@ViewBag.TotalConsultas</h2>
                     <small class="text-muted">Consultas clínicas registradas</small>
@@ -109,9 +105,10 @@
     </div>
 
     <!-- CONSULTAS POR PERIODO -->
-    <div class="mb-3">
-        <h2 class="h4 fw-bold mb-1">Actividad de consultas</h2>
-        <p class="text-muted mb-0">
+    <div class="module-header">
+        <h2>Actividad de consultas</h2>
+
+        <p>
             Cantidad de consultas realizadas en diferentes períodos.
         </p>
     </div>
@@ -119,8 +116,8 @@
     <div class="row g-3 mb-4">
 
         <div class="col-12 col-md-4">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-4">
+            <div class="module-card h-100">
+                <div class="module-card-body p-4">
                     <div class="text-muted mb-2">Últimos 7 días</div>
                     <h2 class="fw-bold text-success mb-1">
                         @ViewBag.Consultas7Dias
@@ -133,8 +130,8 @@
         </div>
 
         <div class="col-12 col-md-4">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-4">
+            <div class="module-card h-100">
+                <div class="module-card-body p-4">
                     <div class="text-muted mb-2">Últimos 30 días</div>
                     <h2 class="fw-bold text-success mb-1">
                         @ViewBag.Consultas30Dias
@@ -147,8 +144,8 @@
         </div>
 
         <div class="col-12 col-md-4">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-4">
+            <div class="module-card h-100">
+                <div class="module-card-body p-4">
                     <div class="text-muted mb-2">Últimos 90 días</div>
                     <h2 class="fw-bold text-success mb-1">
                         @ViewBag.Consultas90Dias
@@ -163,15 +160,19 @@
     </div>
 
     <!-- GRAFICOS -->
-    <h2 class="h4 fw-bold mb-3">Análisis estadístico</h2>
+    <div class="module-header">
+        <h2>Análisis estadístico</h2>
+    </div>
 
     <div class="row g-4 mb-4">
 
         <div class="col-12 col-lg-6">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-4">
-                    <h3 class="h5 fw-bold mb-3">Citas por estado</h3>
-                    <div style="height: 320px;">
+            <div class="module-card h-100">
+                <div class="module-card-header">
+                    <h3>Citas por estado</h3>
+                </div>
+                <div class="module-card-body p-4">
+                    <div class="home-chart-container">
                         <canvas id="graficoCitas"></canvas>
                     </div>
                 </div>
@@ -179,10 +180,12 @@
         </div>
 
         <div class="col-12 col-lg-6">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-4">
-                    <h3 class="h5 fw-bold mb-3">Mascotas por especie</h3>
-                    <div style="height: 320px;">
+            <div class="module-card h-100">
+                <div class="module-card-header">
+                    <h3>Mascotas por especie</h3>
+                </div>
+                <div class="module-card-body p-4">
+                    <div class="home-chart-container">
                         <canvas id="graficoMascotas"></canvas>
                     </div>
                 </div>
@@ -190,10 +193,12 @@
         </div>
 
         <div class="col-12 col-lg-6">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-4">
-                    <h3 class="h5 fw-bold mb-3">Consultas por período</h3>
-                    <div style="height: 320px;">
+            <div class="module-card h-100">
+                <div class="module-card-header">
+                    <h3>Consultas por período</h3>
+                </div>
+                <div class="module-card-body p-4">
+                    <div class="home-chart-container">
                         <canvas id="graficoPeriodos"></canvas>
                     </div>
                 </div>
@@ -201,13 +206,13 @@
         </div>
 
         <div class="col-12 col-lg-6">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-4">
-                    <h3 class="h5 fw-bold mb-3">
-                        Diagnósticos más frecuentes
-                    </h3>
+            <div class="module-card h-100">
+                <div class="module-card-header">
+                    <h3>Diagnósticos más frecuentes</h3>
+                </div>
+                <div class="module-card-body p-4">
 
-                    <div style="height: 320px;">
+                    <div class="home-chart-container">
                         <canvas id="graficoDiagnosticos"></canvas>
                     </div>
 

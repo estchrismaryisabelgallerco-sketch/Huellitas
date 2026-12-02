@@ -1,4 +1,3 @@
-
 @model Huellitas.Models.Cita
 
 @{
@@ -6,334 +5,149 @@
     bool esVeterinario = ViewBag.EsVeterinario == true;
 }
 
-<style>
-    .appointment-page {
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 10px 0 35px;
-        color: #253746;
-    }
+<div class="module-page module-page--form">
 
-    .appointment-header {
-        margin-bottom: 24px;
-    }
-
-    .appointment-header h1 {
-        color: #253746;
-        font-size: 1.8rem;
-        font-weight: 700;
-        margin-bottom: 7px;
-    }
-
-    .appointment-header p {
-        color: #718078;
-        margin: 0;
-        font-size: .95rem;
-    }
-
-    .appointment-card {
-        background: #FFFFFF;
-        border: 1px solid #E2E9E5;
-        border-radius: 12px;
-        padding: 30px;
-    }
-
-    .appointment-section-title {
-        color: #167D75;
-        font-size: 1.05rem;
-        font-weight: 700;
-        margin-bottom: 22px;
-        padding-bottom: 12px;
-        border-bottom: 1px solid #E2E9E5;
-    }
-
-    .appointment-form .form-label,
-    .appointment-form .control-label {
-        display: block;
-        color: #344B48;
-        font-size: .9rem;
-        font-weight: 600;
-        margin-bottom: 8px;
-    }
-
-    .appointment-form .form-control {
-        min-height: 44px;
-        border: 1px solid #D7E1DC;
-        border-radius: 7px;
-        color: #253746;
-        background-color: #FFFFFF;
-        padding: 10px 12px;
-        font-size: .94rem;
-    }
-
-    .appointment-form textarea.form-control {
-        min-height: 105px;
-        resize: vertical;
-    }
-
-    .appointment-form .form-control:focus {
-        border-color: #167D75;
-        box-shadow: 0 0 0 3px rgba(22, 125, 117, .12);
-        outline: none;
-    }
-
-    .appointment-form .form-control[readonly] {
-        background-color: #F3F5F4;
-        color: #52645F;
-    }
-
-    .appointment-form .form-text {
-        color: #718078;
-        font-size: .82rem;
-        margin-top: 7px;
-        line-height: 1.5;
-    }
-
-    .appointment-form .text-danger {
-        display: block;
-        font-size: .82rem;
-        margin-top: 5px;
-    }
-
-    .appointment-validation {
-        border-radius: 7px;
-        margin-bottom: 22px;
-    }
-
-    .appointment-info {
-        display: flex;
-        align-items: flex-start;
-        gap: 12px;
-        background: #E7F2EF;
-        border: 1px solid #D2E8E1;
-        border-radius: 8px;
-        padding: 14px 16px;
-        margin-top: 5px;
-    }
-
-    .appointment-info-icon {
-        color: #167D75;
-        font-size: 1.1rem;
-        font-weight: 700;
-    }
-
-    .appointment-info strong {
-        display: block;
-        color: #11665F;
-        font-size: .9rem;
-        margin-bottom: 3px;
-    }
-
-    .appointment-info p {
-        color: #52645F;
-        font-size: .85rem;
-        margin: 0;
-        line-height: 1.5;
-    }
-
-    .appointment-actions {
-        display: flex;
-        justify-content: flex-end;
-        gap: 10px;
-        border-top: 1px solid #E2E9E5;
-        margin-top: 28px;
-        padding-top: 22px;
-    }
-
-    .appointment-actions .btn {
-        min-height: 42px;
-        padding: 9px 20px;
-        border-radius: 7px;
-        font-size: .9rem;
-        font-weight: 600;
-    }
-
-    .appointment-actions .btn-primary {
-        background-color: #167D75;
-        border-color: #167D75;
-    }
-
-    .appointment-actions .btn-primary:hover {
-        background-color: #11665F;
-        border-color: #11665F;
-    }
-
-    .appointment-actions .btn-secondary {
-        background-color: #FFFFFF;
-        border: 1px solid #D7E1DC;
-        color: #52645F;
-    }
-
-    .appointment-actions .btn-secondary:hover {
-        background-color: #F3F5F4;
-        border-color: #C5D2CB;
-    }
-
-    @@media (max-width: 767.98px) {
-        .appointment-page {
-            padding: 5px 0 25px;
-        }
-
-        .appointment-card {
-            padding: 20px 16px;
-        }
-
-        .appointment-header h1 {
-            font-size: 1.5rem;
-        }
-
-        .appointment-actions {
-            flex-direction: column-reverse;
-        }
-
-        .appointment-actions .btn {
-            width: 100%;
-        }
-    }
-</style>
-
-<div class="appointment-page">
-
-    <div class="appointment-header">
+    <div class="module-header">
         <h1>Editar cita</h1>
+
         <p>Actualiza la información de la cita y revisa los datos antes de guardar los cambios.</p>
     </div>
 
-    <div class="appointment-card">
+    <div class="module-card">
 
-        <h2 class="appointment-section-title">
-            Información de la cita
-        </h2>
+        <div class="module-card-header">
+            <h2>Información de la cita</h2>
+        </div>
 
-        <form asp-action="Edit" method="post" class="appointment-form">
+        <div class="module-card-body">
 
-            <input type="hidden" asp-for="Id" />
+            <form class="module-form" asp-action="Edit" method="post">
 
-            <div asp-validation-summary="All"
-                 class="text-danger appointment-validation"></div>
+                <input type="hidden" asp-for="Id" />
 
-            <div class="row g-3">
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
 
-                <div class="col-md-6">
-                    <label asp-for="MascotaId" class="form-label">
-                        Mascota
-                    </label>
+                <div class="module-form-grid">
 
-                    <select asp-for="MascotaId"
-                            asp-items="ViewBag.MascotaId"
-                            class="form-control">
-                        <option value="">-- Seleccione una mascota --</option>
-                    </select>
+                    <div class="module-form-field">
+                        <label asp-for="MascotaId" class="form-label">
+                            Mascota
+                        </label>
 
-                    <span asp-validation-for="MascotaId"
-                          class="text-danger"></span>
-                </div>
-
-                <div class="col-md-6">
-                    <label class="form-label">Veterinario</label>
-
-                    @if (esVeterinario)
-                    {
-                        <input type="text"
-                               class="form-control"
-                               value="@ViewBag.VeterinarioNombre"
-                               readonly />
-
-                        <input type="hidden" asp-for="PersonalId" />
-                    }
-                    else
-                    {
-                        <select asp-for="PersonalId"
-                                asp-items="ViewBag.PersonalId"
-                                class="form-control">
-                            <option value="">-- Seleccione un veterinario --</option>
+                        <select asp-for="MascotaId"
+                                asp-items="ViewBag.MascotaId"
+                                class="form-select">
+                            <option value="">-- Seleccione una mascota --</option>
                         </select>
-                    }
 
-                    <span asp-validation-for="PersonalId"
-                          class="text-danger"></span>
-                </div>
+                        <span asp-validation-for="MascotaId"
+                              class="text-danger"></span>
+                    </div>
 
-                <div class="col-md-6">
-                    <label asp-for="FechaHora" class="form-label">
-                        Fecha y hora
-                    </label>
+                    <div class="module-form-field">
+                        <label class="form-label">Veterinario</label>
 
-                    <input asp-for="FechaHora"
-                           type="datetime-local"
-                           class="form-control" />
+                        @if (esVeterinario)
+                        {
+                            <input type="text"
+                                   class="form-control"
+                                   value="@ViewBag.VeterinarioNombre"
+                                   readonly />
 
-                    <small class="form-text">
-                        Duración fija: 45 minutos. La cita debe iniciar y terminar dentro del turno laboral del veterinario.
-                    </small>
+                            <input type="hidden" asp-for="PersonalId" />
+                        }
+                        else
+                        {
+                            <select asp-for="PersonalId"
+                                    asp-items="ViewBag.PersonalId"
+                                    class="form-select">
+                                <option value="">-- Seleccione un veterinario --</option>
+                            </select>
+                        }
 
-                    <span asp-validation-for="FechaHora"
-                          class="text-danger"></span>
-                </div>
+                        <span asp-validation-for="PersonalId"
+                              class="text-danger"></span>
+                    </div>
 
-                <div class="col-md-6">
-                    <label asp-for="Estado" class="form-label">
-                        Estado de la cita
-                    </label>
+                    <div class="module-form-field">
+                        <label asp-for="FechaHora" class="form-label">
+                            Fecha y hora
+                        </label>
 
-                    <select asp-for="Estado" class="form-control">
-                        <option value="Pendiente">Pendiente</option>
-                        <option value="Confirmada">Confirmada</option>
-                        <option value="Atendida">Atendida</option>
-                        <option value="Cancelada">Cancelada</option>
-                    </select>
+                        <input asp-for="FechaHora"
+                               type="datetime-local"
+                               class="form-control" />
 
-                    <span asp-validation-for="Estado"
-                          class="text-danger"></span>
-                </div>
+                        <small class="form-text">
+                            Duración fija: 45 minutos. La cita debe iniciar y terminar dentro del turno laboral del veterinario.
+                        </small>
 
-                <div class="col-12">
-                    <label asp-for="Motivo" class="form-label">
-                        Motivo de la cita
-                    </label>
+                        <span asp-validation-for="FechaHora"
+                              class="text-danger"></span>
+                    </div>
 
-                    <textarea asp-for="Motivo"
-                              class="form-control"
-                              rows="3"></textarea>
+                    <div class="module-form-field">
+                        <label asp-for="Estado" class="form-label">
+                            Estado de la cita
+                        </label>
 
-                    <span asp-validation-for="Motivo"
-                          class="text-danger"></span>
-                </div>
+                        <select asp-for="Estado" class="form-select">
+                            <option value="Pendiente">Pendiente</option>
+                            <option value="Confirmada">Confirmada</option>
+                            <option value="Atendida">Atendida</option>
+                            <option value="Cancelada">Cancelada</option>
+                        </select>
 
-                <div class="col-12">
-                    <div class="appointment-info">
-                        <span class="appointment-info-icon">i</span>
+                        <span asp-validation-for="Estado"
+                              class="text-danger"></span>
+                    </div>
 
-                        <div>
-                            <strong>Consultorio asignado</strong>
+                    <div class="module-form-field module-form-field--full">
+                        <label asp-for="Motivo" class="form-label">
+                            Motivo de la cita
+                        </label>
 
-                            <p>
+                        <textarea asp-for="Motivo"
+                                  class="form-control"
+                                  rows="3"></textarea>
+
+                        <span asp-validation-for="Motivo"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="module-form-field module-form-field--full">
+                        <div class="module-info">
+                            <div>
+                                <strong>Consultorio asignado</strong>
                                 @(Model.NumeroConsultorio >= 1 && Model.NumeroConsultorio <= 3
                                     ? $"Consultorio {Model.NumeroConsultorio}"
                                     : "Sin asignar")
-                            </p>
-
-                            <p>
                                 El consultorio se determina automáticamente según el horario de trabajo del veterinario.
-                            </p>
+                            </div>
                         </div>
                     </div>
+
                 </div>
 
-            </div>
+                <div class="module-form-actions">
 
-            <div class="appointment-actions">
-                <a asp-action="Index" class="btn btn-secondary">
-                    Cancelar
-                </a>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        Cancelar
+                    </a>
 
-                <button type="submit" class="btn btn-primary">
-                    Guardar cambios
-                </button>
-            </div>
+                    <button type="submit" class="btn btn-primary">
+                        Guardar cambios
+                    </button>
 
-        </form>
+                </div>
+
+            </form>
+
+        </div>
+
     </div>
+
 </div>
 
 @section Scripts {

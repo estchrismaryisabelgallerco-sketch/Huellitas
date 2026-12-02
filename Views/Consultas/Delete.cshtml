@@ -1,77 +1,106 @@
-
 @model Huellitas.Models.Consulta
 
 @{
     ViewData["Title"] = "Eliminar consulta";
 }
 
-<h1>Eliminar consulta</h1>
+<div class="module-page module-page--form">
 
-<div class="alert alert-warning">
-    <strong>Atención:</strong> ¿Estás seguro de que deseas eliminar
-    este registro clínico? Esta acción no se puede deshacer.
-</div>
-
-<div class="card">
-    <div class="card-header">
-        Información de la consulta
+    <div class="module-header">
+        <h1>Eliminar consulta</h1>
     </div>
 
-    <div class="card-body">
-        <dl class="row">
-
-            <dt class="col-sm-3">Mascota</dt>
-            <dd class="col-sm-9">
-                @Model.Mascota?.Nombre
-            </dd>
-
-            <dt class="col-sm-3">Propietario</dt>
-            <dd class="col-sm-9">
-                @Model.Mascota?.Propietario?.Nombres
-                @Model.Mascota?.Propietario?.Apellidos
-            </dd>
-
-            <dt class="col-sm-3">Fecha y hora</dt>
-            <dd class="col-sm-9">
-                @Model.FechaHora.ToString("dd/MM/yyyy HH:mm")
-            </dd>
-
-            <dt class="col-sm-3">Motivo</dt>
-            <dd class="col-sm-9">
-                @Model.Motivo
-            </dd>
-
-            <dt class="col-sm-3">Diagnóstico</dt>
-            <dd class="col-sm-9">
-                @Model.Diagnostico
-            </dd>
-
-            <dt class="col-sm-3">Tratamiento</dt>
-            <dd class="col-sm-9">
-                @(string.IsNullOrWhiteSpace(Model.Tratamiento)
-                    ? "Sin tratamiento registrado"
-                    : Model.Tratamiento)
-            </dd>
-
-            <dt class="col-sm-3">Cita asociada</dt>
-            <dd class="col-sm-9">
-                @(Model.CitaId.HasValue
-                    ? "Cita #" + Model.CitaId
-                    : "Sin cita asociada")
-            </dd>
-
-        </dl>
+    <div class="alert alert-warning">
+        <strong>Atención:</strong> ¿Estás seguro de que deseas eliminar
+        este registro clínico? Esta acción no se puede deshacer.
     </div>
+
+    <div class="module-card">
+
+        <div class="module-card-header">
+            <h2>Información de la consulta</h2>
+        </div>
+
+        <div class="module-card-body">
+
+            <div class="module-detail-grid">
+
+                <div class="module-detail-item">
+                    <dt>Mascota</dt>
+                    <dd>
+                        @Model.Mascota?.Nombre
+                    </dd>
+                </div>
+
+                <div class="module-detail-item">
+                    <dt>Propietario</dt>
+                    <dd>
+                        @Model.Mascota?.Propietario?.Nombres
+                        @Model.Mascota?.Propietario?.Apellidos
+                    </dd>
+                </div>
+
+                <div class="module-detail-item">
+                    <dt>Fecha y hora</dt>
+                    <dd>
+                        @Model.FechaHora.ToString("dd/MM/yyyy HH:mm")
+                    </dd>
+                </div>
+
+                <div class="module-detail-item">
+                    <dt>Motivo</dt>
+                    <dd>
+                        @Model.Motivo
+                    </dd>
+                </div>
+
+                <div class="module-detail-item">
+                    <dt>Diagnóstico</dt>
+                    <dd>
+                        @Model.Diagnostico
+                    </dd>
+                </div>
+
+                <div class="module-detail-item">
+                    <dt>Tratamiento</dt>
+                    <dd>
+                        @(string.IsNullOrWhiteSpace(Model.Tratamiento)
+                            ? "Sin tratamiento registrado"
+                            : Model.Tratamiento)
+                    </dd>
+                </div>
+
+                <div class="module-detail-item">
+                    <dt>Cita asociada</dt>
+                    <dd>
+                        @(Model.CitaId.HasValue
+                            ? "Cita #" + Model.CitaId
+                            : "Sin cita asociada")
+                    </dd>
+                </div>
+
+            </div>
+
+            <form class="module-form" asp-action="Delete" method="post">
+
+                <input type="hidden" asp-for="Id" />
+
+                <div class="module-form-actions">
+
+                    <a asp-action="Index" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="btn btn-danger">
+                        Sí, eliminar consulta
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
 </div>
-
-<form asp-action="Delete" method="post" class="mt-3">
-    <input type="hidden" asp-for="Id" />
-
-    <button type="submit" class="btn btn-danger">
-        Sí, eliminar consulta
-    </button>
-
-    <a asp-action="Index" class="btn btn-secondary">
-        Cancelar
-    </a>
-</form>

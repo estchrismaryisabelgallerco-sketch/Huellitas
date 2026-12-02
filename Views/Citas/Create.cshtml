@@ -1,4 +1,3 @@
-
 @model Huellitas.Models.Cita
 
 @{
@@ -6,207 +5,35 @@
     bool esVeterinario = ViewBag.EsVeterinario == true;
 }
 
-<style>
-    /* =========================================
-       HUELLITAS - FORMULARIO DE CITAS
-       Diseño institucional
-       ========================================= */
-
-    .appointment-page {
-        width: 100%;
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 12px 0 30px;
-    }
-
-    .appointment-header {
-        margin-bottom: 25px;
-    }
-
-    .appointment-header h1 {
-        color: #253746;
-        font-size: 1.8rem;
-        font-weight: 800;
-        margin-bottom: 7px;
-    }
-
-    .appointment-header p {
-        color: #718078;
-        margin-bottom: 0;
-    }
-
-    .appointment-card {
-        overflow: hidden;
-        border: 1px solid #E2E9E5;
-        border-radius: 15px;
-        background: #FFFFFF;
-        box-shadow: 0 5px 18px rgba(37,55,70,.045);
-    }
-
-    .appointment-card-header {
-        padding: 19px 26px;
-        border-bottom: 1px solid #E2E9E5;
-        background: #F8FAF9;
-    }
-
-    .appointment-card-header h2 {
-        margin: 0;
-        color: #253746;
-        font-size: 1.05rem;
-        font-weight: 750;
-    }
-
-    .appointment-card-body {
-        padding: 28px;
-    }
-
-    .appointment-form .form-label {
-        display: block;
-        margin-bottom: 8px;
-        color: #344A43;
-        font-size: .91rem;
-        font-weight: 650;
-    }
-
-    .appointment-form .form-control,
-    .appointment-form .form-select {
-        min-height: 44px;
-        border: 1px solid #DCE5E0;
-        border-radius: 8px;
-        background-color: #FAFCFB;
-        color: #253746;
-    }
-
-    .appointment-form textarea.form-control {
-        min-height: 105px;
-        resize: vertical;
-    }
-
-    .appointment-form .form-control:focus,
-    .appointment-form .form-select:focus {
-        border-color: #167D75;
-        background-color: #FFFFFF;
-        box-shadow: 0 0 0 3px rgba(22,125,117,.11);
-    }
-
-    .appointment-form .form-text {
-        margin-top: 7px;
-        color: #718078;
-        font-size: .82rem;
-        line-height: 1.5;
-    }
-
-    .appointment-form .text-danger {
-        display: block;
-        margin-top: 5px;
-        font-size: .83rem;
-    }
-
-    .appointment-info {
-        padding: 15px 17px;
-        border: 1px solid #CDE5DE;
-        border-radius: 9px;
-        background: #EFF8F5;
-        color: #315F55;
-        font-size: .9rem;
-        line-height: 1.6;
-    }
-
-    .appointment-info strong {
-        color: #176B5B;
-    }
-
-    .appointment-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        padding-top: 22px;
-        margin-top: 24px;
-        border-top: 1px solid #E8EEEA;
-    }
-
-    .appointment-actions .btn {
-        min-width: 145px;
-        min-height: 43px;
-        padding: 9px 18px;
-        border-radius: 8px;
-        font-size: .9rem;
-        font-weight: 650;
-    }
-
-    .appointment-actions .btn-primary {
-        border-color: #167D75;
-        background: #167D75;
-    }
-
-    .appointment-actions .btn-primary:hover {
-        border-color: #11665F;
-        background: #11665F;
-    }
-
-    .appointment-actions .btn-secondary {
-        border-color: #DCE5E0;
-        background: #FFFFFF;
-        color: #52635B;
-    }
-
-    .appointment-actions .btn-secondary:hover {
-        border-color: #B9C9C0;
-        background: #F3F5F4;
-        color: #253746;
-    }
-
-    @@media (max-width: 575.98px) {
-        .appointment-card-body {
-            padding: 21px 17px;
-        }
-
-        .appointment-card-header {
-            padding: 17px;
-        }
-
-        .appointment-header h1 {
-            font-size: 1.5rem;
-        }
-
-        .appointment-actions {
-            flex-direction: column;
-        }
-
-        .appointment-actions .btn {
-            width: 100%;
-        }
-    }
-</style>
-
-<div class="appointment-page">
+<div class="module-page module-page--form">
 
     <!-- ENCABEZADO -->
-    <div class="appointment-header">
+    <div class="module-header">
         <h1>Registrar nueva cita</h1>
+
         <p>Completa la información para programar una cita veterinaria.</p>
     </div>
 
     <!-- FORMULARIO -->
-    <section class="appointment-card">
+    <div class="module-card">
 
-        <div class="appointment-card-header">
+        <div class="module-card-header">
             <h2>Información de la cita</h2>
         </div>
 
-        <div class="appointment-card-body">
+        <div class="module-card-body">
 
-            <form asp-action="Create"
-                  method="post"
-                  class="appointment-form">
+            <form class="module-form"
+                  asp-action="Create"
+                  method="post">
 
                 <div asp-validation-summary="All"
                      class="text-danger mb-3"></div>
 
-                <div class="row g-4">
+                <div class="module-form-grid">
 
                     <!-- MASCOTA -->
-                    <div class="col-12 col-md-6">
+                    <div class="module-form-field">
 
                         <label asp-for="MascotaId" class="form-label">
                             Mascota
@@ -224,7 +51,7 @@
                     </div>
 
                     <!-- VETERINARIO -->
-                    <div class="col-12 col-md-6">
+                    <div class="module-form-field">
 
                         <label class="form-label">
                             Veterinario
@@ -254,7 +81,7 @@
                     </div>
 
                     <!-- FECHA Y HORA -->
-                    <div class="col-12">
+                    <div class="module-form-field module-form-field--full">
 
                         <label asp-for="FechaHora" class="form-label">
                             Fecha y hora
@@ -275,7 +102,7 @@
                     </div>
 
                     <!-- MOTIVO -->
-                    <div class="col-12">
+                    <div class="module-form-field module-form-field--full">
 
                         <label asp-for="Motivo" class="form-label">
                             Motivo de la cita
@@ -292,7 +119,7 @@
                     </div>
 
                     <!-- ESTADO -->
-                    <div class="col-12 col-md-6">
+                    <div class="module-form-field">
 
                         <label asp-for="Estado" class="form-label">
                             Estado
@@ -311,14 +138,15 @@
                     </div>
 
                     <!-- INFORMACIÓN DEL CONSULTORIO -->
-                    <div class="col-12">
+                    <div class="module-form-field module-form-field--full">
 
-                        <div class="appointment-info">
-                            <strong>Información del consultorio</strong>
-                            <br />
-                            El número de consultorio se determinará
-                            automáticamente según el horario de trabajo
-                            del veterinario para el día y la hora seleccionados.
+                        <div class="module-info">
+                            <div>
+                                <strong>Información del consultorio</strong>
+                                El número de consultorio se determinará
+                                automáticamente según el horario de trabajo
+                                del veterinario para el día y la hora seleccionados.
+                            </div>
                         </div>
 
                     </div>
@@ -326,15 +154,15 @@
                 </div>
 
                 <!-- BOTONES -->
-                <div class="appointment-actions">
-
-                    <button type="submit" class="btn btn-primary">
-                        Registrar cita
-                    </button>
+                <div class="module-form-actions">
 
                     <a asp-action="Index" class="btn btn-secondary">
                         Cancelar
                     </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Registrar cita
+                    </button>
 
                 </div>
 
@@ -342,7 +170,7 @@
 
         </div>
 
-    </section>
+    </div>
 
 </div>
 

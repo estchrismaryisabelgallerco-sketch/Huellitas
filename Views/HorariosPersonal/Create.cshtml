@@ -1,4 +1,3 @@
-
 @model Huellitas.Models.HorarioPersonal
 
 @{
@@ -6,101 +5,113 @@
     var personal = ViewBag.Personal as Huellitas.Models.Personal;
 }
 
-<div class="container mt-4">
+<div class="module-page module-page--form">
 
-    <div class="mb-4">
-        <h2>Registrar horario</h2>
-        <p class="text-muted">
+    <div class="module-header">
+        <h1>Registrar horario</h1>
+
+        <p>
             Empleado: <strong>@personal?.Nombres @personal?.Apellidos</strong>
         </p>
     </div>
 
-    <div class="card shadow-sm">
-        <div class="card-body">
+    <div class="module-card">
+        <div class="module-card-body">
 
-            <form asp-action="Create"
+            <form class="module-form"
+                  asp-action="Create"
                   asp-route-personalId="@Model.PersonalId"
                   method="post">
 
                 <div asp-validation-summary="ModelOnly"
                      class="alert alert-danger"></div>
 
-                <div class="mb-3">
-                    <label asp-for="DiaSemana" class="form-label">
-                        Día de la semana
-                    </label>
+                <div class="module-form-grid">
 
-                    <select asp-for="DiaSemana"
-                            asp-items="ViewBag.DiasSemana"
-                            class="form-select">
-                        <option value="">Seleccione un día</option>
-                    </select>
+                    <div class="module-form-field">
+                        <label asp-for="DiaSemana" class="form-label">
+                            Día de la semana
+                        </label>
 
-                    <span asp-validation-for="DiaSemana"
-                          class="text-danger"></span>
+                        <select asp-for="DiaSemana"
+                                asp-items="ViewBag.DiasSemana"
+                                class="form-select">
+                            <option value="">Seleccione un día</option>
+                        </select>
+
+                        <span asp-validation-for="DiaSemana"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="module-form-field">
+                        <label asp-for="NumeroConsultorio" class="form-label">
+                            Consultorio
+                        </label>
+
+                        <select asp-for="NumeroConsultorio" class="form-select">
+                            <option value="">Seleccione un consultorio</option>
+                            <option value="1">Consultorio 1</option>
+                            <option value="2">Consultorio 2</option>
+                            <option value="3">Consultorio 3</option>
+                        </select>
+
+                        <span asp-validation-for="NumeroConsultorio"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="module-form-field">
+                        <label asp-for="HoraEntrada" class="form-label">
+                            Hora de entrada
+                        </label>
+
+                        <input asp-for="HoraEntrada"
+                               type="time"
+                               asp-format="{0:hh\:mm}"
+                               class="form-control" />
+
+                        <span asp-validation-for="HoraEntrada"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="module-form-field">
+                        <label asp-for="HoraSalida" class="form-label">
+                            Hora de salida
+                        </label>
+
+                        <input asp-for="HoraSalida"
+                               type="time"
+                               asp-format="{0:hh\:mm}"
+                               class="form-control" />
+
+                        <span asp-validation-for="HoraSalida"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="module-form-field module-form-field--full">
+                        <div class="module-info">
+                            <i class="bi bi-info-circle"></i>
+                            <div>
+                                Puedes registrar varios turnos en un mismo día,
+                                siempre que no se superpongan.
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
 
-                <div class="mb-3">
-                    <label asp-for="NumeroConsultorio" class="form-label">
-                        Consultorio
-                    </label>
-
-                    <select asp-for="NumeroConsultorio" class="form-select">
-                        <option value="">Seleccione un consultorio</option>
-                        <option value="1">Consultorio 1</option>
-                        <option value="2">Consultorio 2</option>
-                        <option value="3">Consultorio 3</option>
-                    </select>
-
-                    <span asp-validation-for="NumeroConsultorio"
-                          class="text-danger"></span>
-                </div>
-
-                <div class="mb-3">
-                    <label asp-for="HoraEntrada" class="form-label">
-                        Hora de entrada
-                    </label>
-
-                    <input asp-for="HoraEntrada"
-                           type="time"
-                           asp-format="{0:hh\:mm}"
-                           class="form-control" />
-
-                    <span asp-validation-for="HoraEntrada"
-                          class="text-danger"></span>
-                </div>
-
-                <div class="mb-3">
-                    <label asp-for="HoraSalida" class="form-label">
-                        Hora de salida
-                    </label>
-
-                    <input asp-for="HoraSalida"
-                           type="time"
-                           asp-format="{0:hh\:mm}"
-                           class="form-control" />
-
-                    <span asp-validation-for="HoraSalida"
-                          class="text-danger"></span>
-                </div>
-
-                <div class="alert alert-info">
-                    <i class="bi bi-info-circle"></i>
-                    Puedes registrar varios turnos en un mismo día,
-                    siempre que no se superpongan.
-                </div>
-
-                <div class="d-flex gap-2">
-                    <button type="submit" class="btn btn-success">
-                        <i class="bi bi-save"></i>
-                        Guardar horario
-                    </button>
+                <div class="module-form-actions">
 
                     <a asp-action="Index"
                        asp-route-personalId="@Model.PersonalId"
                        class="btn btn-outline-secondary">
                         Cancelar
                     </a>
+
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-save"></i>
+                        Guardar horario
+                    </button>
+
                 </div>
 
             </form>

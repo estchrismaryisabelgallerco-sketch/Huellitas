@@ -1,4 +1,3 @@
-
 @model Huellitas.Models.Mascota
 
 @{
@@ -8,9 +7,11 @@
     bool tieneDependencias = ViewBag.TieneDependencias ?? false;
 }
 
-<div class="container mt-4">
+<div class="module-page module-page--form">
 
-    <h1>Eliminar mascota</h1>
+    <div class="module-header">
+        <h1>Eliminar mascota</h1>
+    </div>
 
     @if (tieneDependencias)
     {
@@ -39,56 +40,79 @@
         </div>
     }
 
-    <div class="card p-4" style="max-width: 600px;">
+    <div class="module-card">
 
-        <h4>Información de la mascota</h4>
+        <div class="module-card-header">
+            <h2>Información de la mascota</h2>
+        </div>
 
-        <dl class="row mt-3">
+        <div class="module-card-body">
 
-            <dt class="col-sm-4">Nombre</dt>
-            <dd class="col-sm-8">@Model.Nombre</dd>
+            <div class="module-detail-grid">
 
-            <dt class="col-sm-4">Especie</dt>
-            <dd class="col-sm-8">@Model.Especie</dd>
+                <div class="module-detail-item">
+                    <dt>Nombre</dt>
+                    <dd>@Model.Nombre</dd>
+                </div>
 
-            <dt class="col-sm-4">Raza</dt>
-            <dd class="col-sm-8">@Model.Raza</dd>
+                <div class="module-detail-item">
+                    <dt>Especie</dt>
+                    <dd>@Model.Especie</dd>
+                </div>
 
-            <dt class="col-sm-4">Sexo</dt>
-            <dd class="col-sm-8">@Model.Sexo</dd>
+                <div class="module-detail-item">
+                    <dt>Raza</dt>
+                    <dd>@Model.Raza</dd>
+                </div>
 
-            <dt class="col-sm-4">Propietario</dt>
-            <dd class="col-sm-8">
-                @(Model.Propietario != null
-                    ? Model.Propietario.Nombres + " " +
-                      Model.Propietario.Apellidos
-                    : "Sin propietario")
-            </dd>
+                <div class="module-detail-item">
+                    <dt>Sexo</dt>
+                    <dd>@Model.Sexo</dd>
+                </div>
 
-        </dl>
+                <div class="module-detail-item">
+                    <dt>Propietario</dt>
+                    <dd>
+                        @(Model.Propietario != null
+                            ? Model.Propietario.Nombres + " " +
+                              Model.Propietario.Apellidos
+                            : "Sin propietario")
+                    </dd>
+                </div>
 
-        @if (!tieneDependencias)
-        {
-            <form asp-action="Delete" method="post">
+            </div>
 
-                <input type="hidden" asp-for="Id" />
+            @if (!tieneDependencias)
+            {
+                <form class="module-form" asp-action="Delete" method="post">
 
-                <button type="submit" class="btn btn-danger">
-                    Sí, eliminar mascota
-                </button>
+                    <input type="hidden" asp-for="Id" />
 
-                <a asp-action="Index" class="btn btn-secondary">
-                    Cancelar
-                </a>
+                    <div class="module-form-actions">
 
-            </form>
-        }
-        else
-        {
-            <a asp-action="Index" class="btn btn-secondary">
-                Volver al listado
-            </a>
-        }
+                        <a asp-action="Index" class="btn btn-secondary">
+                            Cancelar
+                        </a>
+
+                        <button type="submit" class="btn btn-danger">
+                            Sí, eliminar mascota
+                        </button>
+
+                    </div>
+
+                </form>
+            }
+            else
+            {
+                <div class="module-form-actions">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        Volver al listado
+                    </a>
+                </div>
+            }
+
+        </div>
 
     </div>
+
 </div>

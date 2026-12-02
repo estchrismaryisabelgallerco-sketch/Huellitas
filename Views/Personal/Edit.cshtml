@@ -1,4 +1,3 @@
-
 @model Huellitas.Models.Personal
 
 @{
@@ -6,56 +5,55 @@
     bool esVeterinario = ViewBag.EsVeterinario == true;
 }
 
-<div class="container mt-4">
+<div class="module-page module-page--form">
 
-    <div class="mb-4">
-        <h2>Editar personal</h2>
-        <p class="text-muted">
+    <div class="module-header">
+        <h1>Editar personal</h1>
+
+        <p>
             Modifica los datos laborales de @Model.Nombres @Model.Apellidos.
         </p>
     </div>
 
-    <div class="card shadow-sm">
-        <div class="card-body p-4">
+    <div class="module-card">
+        <div class="module-card-body">
 
-            <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+            <form class="module-form" asp-action="Edit" asp-route-id="@Model.Id" method="post">
 
                 <div asp-validation-summary="ModelOnly"
                      class="text-danger mb-3"></div>
 
-                <h5 class="mb-3">Cuenta asociada</h5>
+                <div class="module-form-section">Cuenta asociada</div>
 
-                <div class="mb-3">
+                <div class="module-form-field">
                     <label class="form-label">Correo de usuario</label>
                     <input class="form-control"
                            value="@Model.Usuario?.Email"
                            readonly />
-                    <small class="text-muted">
+                    <small class="form-text">
                         La cuenta y su rol no se modifican desde esta pantalla.
                     </small>
                 </div>
 
-                <hr />
+                <div class="module-form-section">Datos personales</div>
 
-                <h5 class="mb-3">Datos personales</h5>
+                <div class="module-form-grid">
 
-                <div class="row">
-
-                    <div class="col-md-6 mb-3">
+                    <div class="module-form-field">
                         <label asp-for="Nombres" class="form-label"></label>
                         <input asp-for="Nombres" class="form-control" />
                         <span asp-validation-for="Nombres"
                               class="text-danger"></span>
                     </div>
 
-                    <div class="col-md-6 mb-3">
+                    <div class="module-form-field">
                         <label asp-for="Apellidos" class="form-label"></label>
                         <input asp-for="Apellidos" class="form-control" />
                         <span asp-validation-for="Apellidos"
                               class="text-danger"></span>
                     </div>
 
-                    <div class="col-md-6 mb-3">
+                    <div class="module-form-field">
                         <label asp-for="Telefono" class="form-label"></label>
                         <input asp-for="Telefono" class="form-control" />
                         <span asp-validation-for="Telefono"
@@ -66,10 +64,9 @@
 
                 @if (esVeterinario)
                 {
-                    <hr />
-                    <h5 class="mb-3">Información profesional</h5>
+                    <div class="module-form-section">Información profesional</div>
 
-                    <div class="mb-3">
+                    <div class="module-form-field">
                         <label asp-for="Especialidad" class="form-label"></label>
                         <input asp-for="Especialidad"
                                class="form-control"
@@ -79,13 +76,11 @@
                     </div>
                 }
 
-                <hr />
+                <div class="module-form-section">Información laboral</div>
 
-                <h5 class="mb-3">Información laboral</h5>
+                <div class="module-form-grid">
 
-                <div class="row">
-
-                    <div class="col-md-6 mb-3">
+                    <div class="module-form-field">
                         <label asp-for="FechaContratacion"
                                class="form-label"></label>
                         <input asp-for="FechaContratacion"
@@ -95,7 +90,7 @@
                               class="text-danger"></span>
                     </div>
 
-                    <div class="col-md-6 mb-3">
+                    <div class="module-form-field">
                         <label asp-for="EstadoLaboral"
                                class="form-label"></label>
 
@@ -111,22 +106,24 @@
 
                 </div>
 
-                <div class="d-flex gap-2 mt-4">
-
-                    <button type="submit" class="btn btn-primary">
-                        Guardar cambios
-                    </button>
+                <div class="module-form-actions">
 
                     <a asp-action="Index"
                        class="btn btn-outline-secondary">
                         Cancelar
                     </a>
 
+                    <button type="submit" class="btn btn-primary">
+                        Guardar cambios
+                    </button>
+
                 </div>
 
             </form>
+
         </div>
     </div>
+
 </div>
 
 @section Scripts {

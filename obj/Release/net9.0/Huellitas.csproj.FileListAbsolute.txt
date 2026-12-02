@@ -198,6 +198,6 @@ C:\Users\josel\Huellitas\obj\Release\net9.0\Huellitas.genruntimeconfig.cache
 C:\Users\josel\Huellitas\obj\Release\net9.0\ref\Huellitas.dll
 C:\Users\josel\Huellitas\obj\Release\net9.0\Huellitas.sourcelink.json
 C:\Users\josel\Huellitas\obj\Release\net9.0\compressed\7ybt277qxo-l6ph7kqjor.gz
-C:\Users\josel\Huellitas\obj\Release\net9.0\compressed\uwb9d4jhb2-s1qyfe5zrd.gz
 C:\Users\josel\Huellitas\obj\Release\net9.0\compressed\ium13jnwab-kzthzkljzx.gz
 C:\Users\josel\Huellitas\obj\Release\net9.0\compressed\8h7vfltz6l-kzthzkljzx.gz
+C:\Users\josel\Huellitas\obj\Release\net9.0\compressed\uwb9d4jhb2-oq7d5vo7i6.gz

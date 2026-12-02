@@ -1,4 +1,3 @@
-
 @model Huellitas.Models.Mascota
 @using Huellitas.Models
 
@@ -9,15 +8,16 @@
         ?? new List<Consulta>();
 }
 
-<div class="container mt-4">
+<div class="module-page">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="module-header module-header--split">
         <div>
             <h2>
                 <i class="bi bi-journal-medical"></i>
                 Historial clínico
             </h2>
-            <p class="text-muted mb-0">
+
+            <p>
                 Registro médico de la mascota.
             </p>
         </div>
@@ -29,41 +29,41 @@
     </div>
 
     <!-- Información de la mascota -->
-    <div class="card shadow-sm mb-4">
-        <div class="card-header bg-success text-white">
-            <h5 class="mb-0">Información de la mascota</h5>
+    <div class="module-card mb-4">
+        <div class="module-card-header">
+            <h2>Información de la mascota</h2>
         </div>
 
-        <div class="card-body">
-            <div class="row">
+        <div class="module-card-body">
+            <div class="module-detail-grid">
 
-                <div class="col-md-6 mb-3">
-                    <strong>Nombre:</strong>
-                    <div>@Model.Nombre</div>
+                <div class="module-detail-item">
+                    <dt>Nombre:</dt>
+                    <dd>@Model.Nombre</dd>
                 </div>
 
-                <div class="col-md-6 mb-3">
-                    <strong>Especie:</strong>
-                    <div>@Model.Especie</div>
+                <div class="module-detail-item">
+                    <dt>Especie:</dt>
+                    <dd>@Model.Especie</dd>
                 </div>
 
-                <div class="col-md-6 mb-3">
-                    <strong>Raza:</strong>
-                    <div>@Model.Raza</div>
+                <div class="module-detail-item">
+                    <dt>Raza:</dt>
+                    <dd>@Model.Raza</dd>
                 </div>
 
-                <div class="col-md-6 mb-3">
-                    <strong>Sexo:</strong>
-                    <div>@Model.Sexo</div>
+                <div class="module-detail-item">
+                    <dt>Sexo:</dt>
+                    <dd>@Model.Sexo</dd>
                 </div>
 
-                <div class="col-md-6 mb-3">
-                    <strong>Fecha de nacimiento:</strong>
-                    <div>
+                <div class="module-detail-item">
+                    <dt>Fecha de nacimiento:</dt>
+                    <dd>
                         @(Model.FechaNacimiento.HasValue
                             ? Model.FechaNacimiento.Value.ToString("dd/MM/yyyy")
                             : "No registrada")
-                    </div>
+                    </dd>
                 </div>
 
             </div>
@@ -71,34 +71,34 @@
     </div>
 
     <!-- Información del propietario -->
-    <div class="card shadow-sm mb-4">
-        <div class="card-header">
-            <h5 class="mb-0">Información del propietario</h5>
+    <div class="module-card mb-4">
+        <div class="module-card-header">
+            <h2>Información del propietario</h2>
         </div>
 
-        <div class="card-body">
+        <div class="module-card-body">
             @if (Model.Propietario != null)
             {
-                <div class="row">
+                <div class="module-detail-grid">
 
-                    <div class="col-md-6 mb-2">
-                        <strong>Nombre completo:</strong>
-                        <div>
+                    <div class="module-detail-item">
+                        <dt>Nombre completo:</dt>
+                        <dd>
                             @Model.Propietario.Nombres
                             @Model.Propietario.Apellidos
-                        </div>
+                        </dd>
                     </div>
 
-                    <div class="col-md-6 mb-2">
-                        <strong>Teléfono:</strong>
-                        <div>@Model.Propietario.Telefono</div>
+                    <div class="module-detail-item">
+                        <dt>Teléfono:</dt>
+                        <dd>@Model.Propietario.Telefono</dd>
                     </div>
 
-                    <div class="col-md-6 mb-2">
-                        <strong>Correo:</strong>
-                        <div>
+                    <div class="module-detail-item">
+                        <dt>Correo:</dt>
+                        <dd>
                             @(Model.Propietario.Correo ?? "No registrado")
-                        </div>
+                        </dd>
                     </div>
 
                 </div>
@@ -132,9 +132,9 @@
     {
         @foreach (var consulta in consultas)
         {
-            <div class="card shadow-sm mb-4">
+            <div class="module-card mb-4">
 
-                <div class="card-header d-flex justify-content-between align-items-center">
+                <div class="module-card-header d-flex justify-content-between align-items-center">
                     <strong>
                         <i class="bi bi-calendar-event"></i>
                         @consulta.FechaHora.ToString("dd/MM/yyyy HH:mm")
@@ -154,37 +154,37 @@
                     }
                 </div>
 
-                <div class="card-body">
+                <div class="module-card-body">
 
-                    <div class="mb-3">
-                        <strong>Motivo:</strong>
-                        <p class="mb-0">@consulta.Motivo</p>
+                    <div class="module-detail-item">
+                        <dt>Motivo:</dt>
+                        <dd>@consulta.Motivo</dd>
                     </div>
 
-                    <div class="mb-3">
-                        <strong>Síntomas:</strong>
-                        <p class="mb-0">
+                    <div class="module-detail-item">
+                        <dt>Síntomas:</dt>
+                        <dd>
                             @(consulta.Sintomas ?? "No registrados")
-                        </p>
+                        </dd>
                     </div>
 
-                    <div class="mb-3">
-                        <strong>Diagnóstico:</strong>
-                        <p class="mb-0">@consulta.Diagnostico</p>
+                    <div class="module-detail-item">
+                        <dt>Diagnóstico:</dt>
+                        <dd>@consulta.Diagnostico</dd>
                     </div>
 
-                    <div class="mb-3">
-                        <strong>Tratamiento:</strong>
-                        <p class="mb-0">
+                    <div class="module-detail-item">
+                        <dt>Tratamiento:</dt>
+                        <dd>
                             @(consulta.Tratamiento ?? "No registrado")
-                        </p>
+                        </dd>
                     </div>
 
-                    <div class="mb-3">
-                        <strong>Observaciones:</strong>
-                        <p class="mb-0">
+                    <div class="module-detail-item">
+                        <dt>Observaciones:</dt>
+                        <dd>
                             @(consulta.Observaciones ?? "Sin observaciones")
-                        </p>
+                        </dd>
                     </div>
 
                     @if (consulta.Cita != null)

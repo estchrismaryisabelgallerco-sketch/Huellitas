@@ -1,219 +1,96 @@
-
 @model Huellitas.ViewModels.LoginViewModel
 
 @{
     ViewData["Title"] = "Iniciar sesión";
 }
 
-<style>
-    /* =========================================
-       HUELLITAS - FORMULARIO DE ACCESO
-       Diseño institucional sin imágenes ni logos
-       ========================================= */
+<div class="auth-page">
 
-    .login-page {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 35px 18px;
-        background: #F3F5F4;
-    }
+    <section class="module-card auth-card">
 
-    .login-card {
-        width: 100%;
-        max-width: 490px;
-        padding: 42px 45px;
-        border: 1px solid #E2E9E5;
-        border-radius: 18px;
-        background: #FFFFFF;
-        box-shadow: 0 10px 30px rgba(37,55,70,.06);
-    }
+        <div class="module-card-body">
 
-    .login-heading {
-        margin-bottom: 9px;
-        color: #253746;
-        font-size: 1.85rem;
-        font-weight: 800;
-        text-align: center;
-    }
+            <div class="auth-divider"></div>
 
-    .login-subheading {
-        margin-bottom: 32px;
-        color: #718078;
-        font-size: .94rem;
-        line-height: 1.6;
-        text-align: center;
-    }
+            <div class="module-header">
+                <h1>Iniciar sesión</h1>
 
-    .login-divider {
-        width: 48px;
-        height: 4px;
-        margin: 0 auto 24px;
-        border-radius: 5px;
-        background: #167D75;
-    }
-
-    .login-card .form-label {
-        margin-bottom: 8px;
-        color: #344A43;
-        font-size: .91rem;
-        font-weight: 650;
-    }
-
-    .login-card .form-control {
-        min-height: 47px;
-        border: 1px solid #DCE5E0;
-        border-radius: 9px;
-        background: #FAFCFB;
-        color: #253746;
-    }
-
-    .login-card .form-control:focus {
-        border-color: #167D75;
-        background: #FFFFFF;
-        box-shadow: 0 0 0 3px rgba(22,125,117,.12);
-    }
-
-    .login-card .form-check-input:checked {
-        border-color: #167D75;
-        background-color: #167D75;
-    }
-
-    .login-submit {
-        width: 100%;
-        min-height: 48px;
-        margin-top: 8px;
-        border: none;
-        border-radius: 9px;
-        background: #167D75;
-        color: #FFFFFF;
-        font-weight: 700;
-        transition: background .2s ease;
-    }
-
-    .login-submit:hover {
-        background: #11665F;
-        color: #FFFFFF;
-    }
-
-    .login-back-link {
-        display: block;
-        margin-top: 23px;
-        color: #167D75;
-        font-size: .9rem;
-        font-weight: 600;
-        text-align: center;
-        text-decoration: none;
-    }
-
-    .login-back-link:hover {
-        color: #11665F;
-        text-decoration: underline;
-    }
-
-    .login-footer {
-        margin-top: 30px;
-        padding-top: 18px;
-        border-top: 1px solid #E8EEEA;
-        color: #8A9891;
-        font-size: .8rem;
-        text-align: center;
-    }
-
-    @@media (max-width: 575.98px) {
-        .login-card {
-            padding: 32px 24px;
-        }
-
-        .login-heading {
-            font-size: 1.6rem;
-        }
-    }
-</style>
-
-<div class="login-page">
-
-    <section class="login-card">
-
-        <div class="login-divider"></div>
-
-        <h1 class="login-heading">
-            Iniciar sesión
-        </h1>
-
-        <p class="login-subheading">
-            Ingresa tus credenciales para acceder al sistema
-            de gestión veterinaria.
-        </p>
-
-        <form asp-controller="Account"
-              asp-action="Login"
-              asp-route-returnUrl="@ViewData["ReturnUrl"]"
-              method="post">
-
-            <div asp-validation-summary="ModelOnly"
-                 class="text-danger small mb-3"
-                 role="alert"></div>
-
-            <div class="mb-4">
-
-                <label asp-for="Email" class="form-label">
-                    Correo electrónico
-                </label>
-
-                <input asp-for="Email"
-                       class="form-control"
-                       placeholder="ejemplo@correo.com"
-                       autocomplete="username" />
-
-                <span asp-validation-for="Email"
-                      class="text-danger small"></span>
-
+                <p>
+                    Ingresa tus credenciales para acceder al sistema
+                    de gestión veterinaria.
+                </p>
             </div>
 
-            <div class="mb-3">
+            <form class="module-form"
+                  asp-controller="Account"
+                  asp-action="Login"
+                  asp-route-returnUrl="@ViewData["ReturnUrl"]"
+                  method="post">
 
-                <label asp-for="Password" class="form-label">
-                    Contraseña
-                </label>
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger small mb-3"
+                     role="alert"></div>
 
-                <input asp-for="Password"
-                       class="form-control"
-                       placeholder="Introduce tu contraseña"
-                       autocomplete="current-password" />
+                <div class="module-form-field mb-4">
 
-                <span asp-validation-for="Password"
-                      class="text-danger small"></span>
+                    <label asp-for="Email" class="form-label">
+                        Correo electrónico
+                    </label>
 
+                    <input asp-for="Email"
+                           class="form-control"
+                           placeholder="ejemplo@correo.com"
+                           autocomplete="username" />
+
+                    <span asp-validation-for="Email"
+                          class="text-danger small"></span>
+
+                </div>
+
+                <div class="module-form-field mb-3">
+
+                    <label asp-for="Password" class="form-label">
+                        Contraseña
+                    </label>
+
+                    <input asp-for="Password"
+                           class="form-control"
+                           placeholder="Introduce tu contraseña"
+                           autocomplete="current-password" />
+
+                    <span asp-validation-for="Password"
+                          class="text-danger small"></span>
+
+                </div>
+
+                <div class="form-check mb-4">
+
+                    <input asp-for="RememberMe"
+                           class="form-check-input" />
+
+                    <label asp-for="RememberMe"
+                           class="form-check-label text-muted">
+                        Recordar mi sesión
+                    </label>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Iniciar sesión
+                </button>
+
+            </form>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="auth-back">
+                ← Volver a la página de bienvenida
+            </a>
+
+            <div class="auth-footer">
+                HUELLITAS · Sistema de Gestión Veterinaria
             </div>
 
-            <div class="form-check mb-4">
-
-                <input asp-for="RememberMe"
-                       class="form-check-input" />
-
-                <label asp-for="RememberMe"
-                       class="form-check-label text-muted">
-                    Recordar mi sesión
-                </label>
-
-            </div>
-
-            <button type="submit" class="login-submit">
-                Iniciar sesión
-            </button>
-
-        </form>
-
-        <a asp-controller="Home"
-           asp-action="Index"
-           class="login-back-link">
-            ← Volver a la página de bienvenida
-        </a>
-
-        <div class="login-footer">
-            HUELLITAS · Sistema de Gestión Veterinaria
         </div>
 
     </section>

@@ -1,4 +1,3 @@
-
 @model Huellitas.Models.Cita
 
 @{
@@ -6,279 +5,121 @@
     bool tieneConsulta = ViewBag.TieneConsulta ?? false;
 }
 
-<style>
-    .appointment-delete-page {
-        max-width: 1050px;
-        margin: 0 auto;
-        padding: 10px 0 35px;
-        color: #253746;
-    }
+<div class="module-page module-page--form">
 
-    .delete-header {
-        margin-bottom: 24px;
-    }
-
-    .delete-header h1 {
-        color: #253746;
-        font-size: 1.8rem;
-        font-weight: 700;
-        margin-bottom: 7px;
-    }
-
-    .delete-header p {
-        color: #718078;
-        margin: 0;
-        font-size: .95rem;
-    }
-
-    .delete-card {
-        background: #FFFFFF;
-        border: 1px solid #E2E9E5;
-        border-radius: 12px;
-        padding: 28px;
-    }
-
-    .delete-section-title {
-        color: #167D75;
-        font-size: 1.05rem;
-        font-weight: 700;
-        padding-bottom: 13px;
-        margin-bottom: 20px;
-        border-bottom: 1px solid #E2E9E5;
-    }
-
-    .delete-alert {
-        padding: 16px 18px;
-        border-radius: 8px;
-        margin-bottom: 25px;
-        border: 1px solid;
-    }
-
-    .delete-alert strong {
-        display: block;
-        margin-bottom: 5px;
-    }
-
-    .delete-alert p {
-        margin: 0;
-        line-height: 1.5;
-        font-size: .9rem;
-    }
-
-    .delete-alert-warning {
-        background: #FFF8E8;
-        border-color: #F0DCA9;
-        color: #775B19;
-    }
-
-    .delete-alert-danger {
-        background: #FCEEEE;
-        border-color: #EBCACA;
-        color: #8A3434;
-    }
-
-    .delete-details {
-        margin: 0;
-    }
-
-    .delete-detail-row {
-        display: grid;
-        grid-template-columns: 190px minmax(0, 1fr);
-        gap: 15px;
-        padding: 13px 12px;
-        border-bottom: 1px solid #EDF1EE;
-    }
-
-    .delete-detail-row:nth-child(odd) {
-        background: #F8FAF9;
-    }
-
-    .delete-details dt {
-        color: #52645F;
-        font-size: .9rem;
-        font-weight: 600;
-    }
-
-    .delete-details dd {
-        color: #253746;
-        font-size: .92rem;
-        margin: 0;
-        overflow-wrap: anywhere;
-    }
-
-    .delete-actions {
-        display: flex;
-        justify-content: flex-end;
-        gap: 10px;
-        margin-top: 26px;
-        padding-top: 20px;
-        border-top: 1px solid #E2E9E5;
-    }
-
-    .delete-actions .btn {
-        min-height: 42px;
-        padding: 9px 20px;
-        border-radius: 7px;
-        font-size: .9rem;
-        font-weight: 600;
-    }
-
-    .delete-actions .btn-danger {
-        background: #B94141;
-        border-color: #B94141;
-    }
-
-    .delete-actions .btn-danger:hover {
-        background: #963333;
-        border-color: #963333;
-    }
-
-    .delete-actions .btn-secondary {
-        background: #FFFFFF;
-        border: 1px solid #D7E1DC;
-        color: #52645F;
-    }
-
-    .delete-actions .btn-secondary:hover {
-        background: #F3F5F4;
-        border-color: #C5D2CB;
-    }
-
-    @@media (max-width: 575.98px) {
-        .delete-card {
-            padding: 20px 15px;
-        }
-
-        .delete-header h1 {
-            font-size: 1.5rem;
-        }
-
-        .delete-detail-row {
-            grid-template-columns: 1fr;
-            gap: 5px;
-        }
-
-        .delete-actions {
-            flex-direction: column-reverse;
-        }
-
-        .delete-actions .btn {
-            width: 100%;
-        }
-    }
-</style>
-
-<div class="appointment-delete-page">
-
-    <div class="delete-header">
+    <div class="module-header">
         <h1>Eliminar cita</h1>
+
         <p>Revisa la información de la cita antes de realizar esta acción.</p>
     </div>
 
-    <div class="delete-card">
+    <div class="module-card">
 
-        @if (tieneConsulta)
-        {
-            <div class="delete-alert delete-alert-danger">
-                <strong>No se puede eliminar esta cita.</strong>
-                <p>
-                    Esta cita tiene una <strong>consulta médica registrada</strong>.
-                    Primero debe eliminarse la consulta vinculada antes de poder eliminar esta cita.
-                </p>
-            </div>
-        }
-        else
-        {
-            <div class="delete-alert delete-alert-warning">
-                <strong>¿Estás seguro de que deseas eliminar esta cita?</strong>
-                <p>Esta acción no se puede deshacer. Verifica los datos antes de continuar.</p>
-            </div>
-        }
+        <div class="module-card-body">
 
-        <h2 class="delete-section-title">
-            Información de la cita
-        </h2>
-
-        <dl class="delete-details">
-
-            <div class="delete-detail-row">
-                <dt>Mascota</dt>
-                <dd>
-                    @(Model.Mascota?.Nombre ?? "Sin mascota")
-                </dd>
-            </div>
-
-            <div class="delete-detail-row">
-                <dt>Propietario</dt>
-                <dd>
-                    @(Model.Mascota?.Propietario != null
-                        ? Model.Mascota.Propietario.Nombres + " " +
-                          Model.Mascota.Propietario.Apellidos
-                        : "Sin propietario")
-                </dd>
-            </div>
-
-            <div class="delete-detail-row">
-                <dt>Veterinario</dt>
-                <dd>
-                    @(Model.Personal != null
-                        ? $"{Model.Personal.Nombres} {Model.Personal.Apellidos}"
-                        : "Sin asignar")
-                </dd>
-            </div>
-
-            <div class="delete-detail-row">
-                <dt>Fecha y hora</dt>
-                <dd>
-                    @Model.FechaHora.ToString("dd/MM/yyyy HH:mm")
-                </dd>
-            </div>
-
-            <div class="delete-detail-row">
-                <dt>Motivo</dt>
-                <dd>@Model.Motivo</dd>
-            </div>
-
-            <div class="delete-detail-row">
-                <dt>Estado</dt>
-                <dd>@Model.Estado</dd>
-            </div>
-
-            <div class="delete-detail-row">
-                <dt>Consultorio</dt>
-                <dd>
-                    @(Model.NumeroConsultorio >= 1 && Model.NumeroConsultorio <= 3
-                        ? $"Consultorio {Model.NumeroConsultorio}"
-                        : "Sin asignar")
-                </dd>
-            </div>
-
-        </dl>
-
-        <div class="delete-actions">
-
-            @if (!tieneConsulta)
+            @if (tieneConsulta)
             {
-                <a asp-action="Index" class="btn btn-secondary">
-                    Cancelar
-                </a>
-
-                <form asp-action="Delete" method="post">
-                    <input type="hidden" asp-for="Id" />
-
-                    <button type="submit" class="btn btn-danger">
-                        Sí, eliminar cita
-                    </button>
-                </form>
+                <div class="alert alert-danger">
+                    <strong>No se puede eliminar esta cita.</strong>
+                    <p class="mb-0 mt-1">
+                        Esta cita tiene una <strong>consulta médica registrada</strong>.
+                        Primero debe eliminarse la consulta vinculada antes de poder eliminar esta cita.
+                    </p>
+                </div>
             }
             else
             {
-                <a asp-action="Index" class="btn btn-secondary">
-                    Volver al listado
-                </a>
+                <div class="alert alert-warning">
+                    <strong>¿Estás seguro de que deseas eliminar esta cita?</strong>
+                    <p class="mb-0 mt-1">Esta acción no se puede deshacer. Verifica los datos antes de continuar.</p>
+                </div>
             }
+
+            <div class="module-form-section">Información de la cita</div>
+
+            <div class="module-detail-grid">
+
+                <div class="module-detail-item">
+                    <dt>Mascota</dt>
+                    <dd>
+                        @(Model.Mascota?.Nombre ?? "Sin mascota")
+                    </dd>
+                </div>
+
+                <div class="module-detail-item">
+                    <dt>Propietario</dt>
+                    <dd>
+                        @(Model.Mascota?.Propietario != null
+                            ? Model.Mascota.Propietario.Nombres + " " +
+                              Model.Mascota.Propietario.Apellidos
+                            : "Sin propietario")
+                    </dd>
+                </div>
+
+                <div class="module-detail-item">
+                    <dt>Veterinario</dt>
+                    <dd>
+                        @(Model.Personal != null
+                            ? $"{Model.Personal.Nombres} {Model.Personal.Apellidos}"
+                            : "Sin asignar")
+                    </dd>
+                </div>
+
+                <div class="module-detail-item">
+                    <dt>Fecha y hora</dt>
+                    <dd>
+                        @Model.FechaHora.ToString("dd/MM/yyyy HH:mm")
+                    </dd>
+                </div>
+
+                <div class="module-detail-item">
+                    <dt>Motivo</dt>
+                    <dd>@Model.Motivo</dd>
+                </div>
+
+                <div class="module-detail-item">
+                    <dt>Estado</dt>
+                    <dd>@Model.Estado</dd>
+                </div>
+
+                <div class="module-detail-item">
+                    <dt>Consultorio</dt>
+                    <dd>
+                        @(Model.NumeroConsultorio >= 1 && Model.NumeroConsultorio <= 3
+                            ? $"Consultorio {Model.NumeroConsultorio}"
+                            : "Sin asignar")
+                    </dd>
+                </div>
+
+            </div>
+
+            <div class="module-form-actions">
+
+                @if (!tieneConsulta)
+                {
+                    <a asp-action="Index" class="btn btn-secondary">
+                        Cancelar
+                    </a>
+
+                    <form class="module-form" asp-action="Delete" method="post">
+                        <input type="hidden" asp-for="Id" />
+
+                        <button type="submit" class="btn btn-danger">
+                            Sí, eliminar cita
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-action="Index" class="btn btn-secondary">
+                        Volver al listado
+                    </a>
+                }
+
+            </div>
 
         </div>
 
     </div>
+
 </div>

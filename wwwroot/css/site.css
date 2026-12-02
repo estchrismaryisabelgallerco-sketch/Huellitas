@@ -744,6 +744,10 @@ textarea:focus-visible {
     margin-bottom: 0;
 }
 
+.module-table--wide {
+    min-width: 1050px;
+}
+
 .module-table thead th {
     background: var(--header-start);
     color: #FFFFFF;
@@ -1057,5 +1061,390 @@ textarea:focus-visible {
     .module-header h1,
     .module-header h2 {
         font-size: 20px;
+    }
+}
+
+/* =====================================================
+   HUELLITAS - PANTALLA DE INICIO (HOME)
+   ===================================================== */
+
+.home-page {
+    width: 100%;
+    max-width: 1700px;
+    margin: 0 auto;
+}
+
+/* BIENVENIDA PÚBLICA */
+
+.home-public {
+    min-height: calc(100vh - 110px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 15px;
+}
+
+.public-welcome {
+    width: 100%;
+    max-width: 1250px;
+    min-height: 510px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    border-radius: 28px;
+    background: linear-gradient(125deg, #176B5B 0%, #239B82 100%);
+    box-shadow: 0 18px 45px rgba(23, 107, 91, .16);
+    color: #fff;
+}
+
+.public-welcome::before,
+.public-welcome::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.public-welcome::before {
+    width: 420px;
+    height: 420px;
+    right: -120px;
+    top: -190px;
+}
+
+.public-welcome::after {
+    width: 330px;
+    height: 330px;
+    left: -180px;
+    bottom: -190px;
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 1;
+    padding: 65px 55px;
+}
+
+.welcome-label {
+    display: inline-block;
+    padding: 8px 15px;
+    margin-bottom: 22px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 30px;
+    background: rgba(255,255,255,.12);
+    font-size: .82rem;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+}
+
+.welcome-title {
+    max-width: 650px;
+    margin-bottom: 20px;
+    color: #fff;
+    font-size: clamp(2.1rem, 4vw, 3.5rem);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+.welcome-description {
+    max-width: 570px;
+    margin-bottom: 20px;
+    color: rgba(255,255,255,.9);
+    font-size: 1.12rem;
+    line-height: 1.7;
+}
+
+.welcome-slogan {
+    max-width: 570px;
+    margin-bottom: 30px;
+    color: #fff;
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.welcome-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 27px;
+    border: none;
+    border-radius: 12px;
+    background: #fff;
+    color: #176B5B;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform .2s ease, background .2s ease;
+}
+
+.welcome-button:hover {
+    background: #E7F2EF;
+    color: #11665F;
+    transform: translateY(-2px);
+}
+
+/* IMAGEN OFICIAL */
+
+.welcome-mascot-area {
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px;
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-mascot-circle {
+    width: min(340px, 100%);
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 50%;
+    background: rgba(255,255,255,.13);
+    box-shadow: 0 15px 40px rgba(0,0,0,.10);
+}
+
+.welcome-mascot-image {
+    width: 100%;
+    max-width: 300px;
+    height: 300px;
+    object-fit: contain;
+    display: block;
+}
+
+/* PANEL INTERNO */
+
+.home-welcome-banner {
+    padding: 2rem;
+    border-radius: 1rem;
+    color: #fff;
+    background: linear-gradient(115deg, #176B5B, #239B82);
+    box-shadow: 0 10px 30px rgba(23, 107, 91, .12);
+}
+
+.home-session-badge {
+    background: rgba(255,255,255,.18);
+    color: #fff;
+}
+
+.home-section-title {
+    color: #253746;
+    font-weight: 750;
+    letter-spacing: -.3px;
+}
+
+.home-section-subtitle {
+    color: #718078;
+    font-size: .94rem;
+}
+
+.home-stat-card,
+.home-chart-card,
+.home-access-card {
+    height: 100%;
+    border: 1px solid #E2E9E5;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(37,55,70,.035);
+}
+
+.home-stat-card,
+.home-access-card {
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.home-stat-card:hover,
+.home-access-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(37,55,70,.08);
+}
+
+.home-stat-label {
+    color: #718078;
+    font-size: .92rem;
+    font-weight: 600;
+}
+
+.home-stat-value {
+    color: #253746;
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.home-stat-icon,
+.home-access-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #E7F2EF;
+    color: #167D75;
+}
+
+.home-stat-icon svg,
+.home-access-icon svg {
+    width: 25px;
+    height: 25px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.home-chart-card .card-body {
+    padding: 25px;
+}
+
+.home-chart-container {
+    height: 310px;
+    position: relative;
+}
+
+.home-access-card {
+    display: block;
+    color: #253746;
+    text-decoration: none;
+}
+
+.home-access-card:hover {
+    color: #167D75;
+}
+
+.home-access-card h3 {
+    margin-top: 16px;
+    font-size: 1.08rem;
+    font-weight: 750;
+}
+
+.home-access-card p {
+    margin-bottom: 0;
+    color: #718078;
+    font-size: .91rem;
+    line-height: 1.5;
+}
+
+.home-data-badge {
+    padding: 8px 13px;
+    border-radius: 30px;
+    background: #E7F2EF;
+    color: #167D75;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+@media (max-width: 767.98px) {
+    .home-public {
+        min-height: auto;
+        padding: 20px 5px;
+    }
+
+    .public-welcome {
+        min-height: auto;
+        border-radius: 20px;
+    }
+
+    .welcome-content {
+        padding: 40px 28px 20px;
+        text-align: center;
+    }
+
+    .welcome-title {
+        font-size: 2.2rem;
+    }
+
+    .welcome-description,
+    .welcome-slogan {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .welcome-mascot-area {
+        min-height: auto;
+        padding: 15px 25px 40px;
+    }
+
+    .welcome-mascot-circle {
+        width: 230px;
+    }
+
+    .welcome-mascot-image {
+        width: 100%;
+        max-width: 205px;
+        height: 205px;
+    }
+
+    .home-chart-container {
+        height: 270px;
+    }
+}
+
+/* =====================================================
+   HUELLITAS - AUTENTICACIÓN (LOGIN / ACCESOS)
+   ===================================================== */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 18px;
+    background: var(--background);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 500px;
+}
+
+.auth-divider {
+    width: 48px;
+    height: 4px;
+    margin: 0 0 22px;
+    border-radius: 5px;
+    background: var(--primary);
+}
+
+.auth-card .btn-primary {
+    min-height: 44px;
+    font-weight: 600;
+}
+
+.auth-back {
+    display: block;
+    margin-top: 24px;
+    color: var(--primary);
+    font-size: .9rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+.auth-back:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+.auth-footer {
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: .8rem;
+    text-align: center;
+}
+
+@media (max-width: 575.98px) {
+    .auth-page {
+        padding: 24px 14px;
     }
 }

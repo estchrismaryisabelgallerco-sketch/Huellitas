@@ -1,4 +1,3 @@
-
 @model IEnumerable<Huellitas.Models.Consulta>
 
 @{
@@ -15,30 +14,25 @@
         : null;
 }
 
-<div class="container py-4">
+<div class="module-page">
 
     <!-- Encabezado -->
-    <div class="d-flex flex-column flex-md-row
-                justify-content-between align-items-md-center mb-4">
+    <div class="module-header module-header--split">
 
         <div>
-            <h2 class="fw-bold text-dark mb-1">
-                Historial de consultas médicas
-            </h2>
+            <h1>Historial de consultas médicas</h1>
 
-            <p class="text-muted mb-0">
+            <p>
                 Registro y seguimiento de las consultas médicas de las mascotas.
             </p>
         </div>
 
         @if (puedeGestionar)
         {
-            <div class="mt-3 mt-md-0">
-                <a asp-action="Create"
-                   class="btn btn-success px-4 shadow-sm">
-                    Registrar nueva consulta
-                </a>
-            </div>
+            <a asp-action="Create"
+               class="btn btn-success px-4">
+                Registrar nueva consulta
+            </a>
         }
 
     </div>
@@ -70,14 +64,12 @@
     }
 
     <!-- Listado de consultas -->
-    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="module-card">
 
-        <div class="card-header bg-white border-0 p-3">
-            <h5 class="fw-bold mb-0">
-                Consultas registradas
-            </h5>
+        <div class="module-card-header">
+            <h2>Consultas registradas</h2>
 
-            <small class="text-muted">
+            <small>
                 Información clínica de los pacientes
             </small>
         </div>
@@ -86,21 +78,21 @@
         {
             <div class="table-responsive">
 
-                <table class="table table-hover align-middle mb-0">
+                <table class="table module-table module-table--wide">
 
-                    <thead style="background-color: #176B5B; color: white;">
+                    <thead>
                         <tr>
-                            <th class="py-3 ps-3">Mascota</th>
-                            <th class="py-3">Propietario</th>
-                            <th class="py-3">Fecha y hora</th>
-                            <th class="py-3">Veterinario responsable</th>
-                            <th class="py-3">Motivo</th>
-                            <th class="py-3">Diagnóstico</th>
-                            <th class="py-3 text-center">Cita asociada</th>
+                            <th>Mascota</th>
+                            <th>Propietario</th>
+                            <th>Fecha y hora</th>
+                            <th>Veterinario responsable</th>
+                            <th>Motivo</th>
+                            <th>Diagnóstico</th>
+                            <th class="text-center">Cita asociada</th>
 
                             @if (puedeConsultar)
                             {
-                                <th class="py-3 text-center">Acciones</th>
+                                <th class="text-center">Acciones</th>
                             }
                         </tr>
                     </thead>
@@ -114,7 +106,7 @@
                                 consulta.PersonalId == personalActualId.Value;
 
                             <tr>
-                                <td class="ps-3 fw-semibold">
+                                <td class="fw-semibold">
                                     @(consulta.Mascota?.Nombre ?? "Sin mascota")
                                 </td>
 
@@ -237,13 +229,11 @@
         }
         else
         {
-            <div class="text-center p-5">
+            <div class="module-empty">
 
-                <h5 class="fw-bold">
-                    No hay consultas médicas registradas
-                </h5>
+                <h5>No hay consultas médicas registradas</h5>
 
-                <p class="text-muted mb-0">
+                <p>
                     Las consultas registradas aparecerán en este listado.
                 </p>
 
