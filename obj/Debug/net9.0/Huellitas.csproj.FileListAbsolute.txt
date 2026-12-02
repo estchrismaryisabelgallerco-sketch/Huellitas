@@ -181,8 +181,6 @@ C:\Users\josel\Huellitas\obj\Debug\net9.0\compressed\li8czfpqif-2z0ns9nrw6.gz
 C:\Users\josel\Huellitas\obj\Debug\net9.0\compressed\jcry67lfxb-muycvpuwrr.gz
 C:\Users\josel\Huellitas\obj\Debug\net9.0\compressed\n8nkdm70xv-87fc7y1x7t.gz
 C:\Users\josel\Huellitas\obj\Debug\net9.0\compressed\ywez3ttqw5-mlv21k5csn.gz
-C:\Users\josel\Huellitas\obj\Debug\net9.0\compressed\ium13jnwab-u2e39unlsc.gz
-C:\Users\josel\Huellitas\obj\Debug\net9.0\compressed\8h7vfltz6l-u2e39unlsc.gz
 C:\Users\josel\Huellitas\obj\Debug\net9.0\staticwebassets.build.json
 C:\Users\josel\Huellitas\obj\Debug\net9.0\staticwebassets.build.json.cache
 C:\Users\josel\Huellitas\obj\Debug\net9.0\staticwebassets.development.json
@@ -423,4 +421,7 @@ C:\Users\josel\Huellitas\obj\BuildCheck\tr\Microsoft.CodeAnalysis.Workspaces.MSB
 C:\Users\josel\Huellitas\obj\BuildCheck\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
 C:\Users\josel\Huellitas\obj\BuildCheck\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
 C:\Users\josel\Huellitas\obj\Debug\net9.0\Huellitas.sourcelink.json
-C:\Users\josel\Huellitas\obj\Debug\net9.0\compressed\uwb9d4jhb2-axyut8k4wa.gz
+C:\Users\josel\Huellitas\obj\Debug\net9.0\compressed\7ybt277qxo-l6ph7kqjor.gz
+C:\Users\josel\Huellitas\obj\Debug\net9.0\compressed\uwb9d4jhb2-s1qyfe5zrd.gz
+C:\Users\josel\Huellitas\obj\Debug\net9.0\compressed\ium13jnwab-kzthzkljzx.gz
+C:\Users\josel\Huellitas\obj\Debug\net9.0\compressed\8h7vfltz6l-kzthzkljzx.gz

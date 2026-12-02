@@ -19,6 +19,7 @@ namespace Huellitas.Controllers
         }
 
         // GET: Mascotas
+        // Los tres roles pueden consultar mascotas.
         public async Task<IActionResult> Index()
         {
             var mascotas = await _context.Mascotas
@@ -29,6 +30,7 @@ namespace Huellitas.Controllers
         }
 
         // GET: Mascotas/Details/5
+        // Los tres roles pueden consultar los detalles.
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -49,6 +51,7 @@ namespace Huellitas.Controllers
         }
 
         // GET: Mascotas/Historial/5
+        // Solo Administrador y Veterinario.
         [Authorize(Roles = "Administrador,Veterinario")]
         public async Task<IActionResult> Historial(int? id)
         {
@@ -81,6 +84,8 @@ namespace Huellitas.Controllers
         }
 
         // GET: Mascotas/Create
+        // Solo Recepcionista puede registrar mascotas.
+        [Authorize(Roles = "Recepcionista")]
         [HttpGet]
         public async Task<IActionResult> Create()
         {
@@ -89,6 +94,8 @@ namespace Huellitas.Controllers
         }
 
         // POST: Mascotas/Create
+        // Solo Recepcionista puede registrar mascotas.
+        [Authorize(Roles = "Recepcionista")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Mascota mascota)
@@ -116,6 +123,8 @@ namespace Huellitas.Controllers
         }
 
         // GET: Mascotas/Edit/5
+        // Veterinario y Recepcionista pueden editar.
+        [Authorize(Roles = "Veterinario,Recepcionista")]
         [HttpGet]
         public async Task<IActionResult> Edit(int? id)
         {
@@ -136,6 +145,8 @@ namespace Huellitas.Controllers
         }
 
         // POST: Mascotas/Edit/5
+        // Veterinario y Recepcionista pueden editar.
+        [Authorize(Roles = "Veterinario,Recepcionista")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, Mascota mascota)
@@ -183,6 +194,8 @@ namespace Huellitas.Controllers
         }
 
         // GET: Mascotas/Delete/5
+        // Veterinario y Recepcionista pueden acceder a la confirmación.
+        [Authorize(Roles = "Veterinario,Recepcionista")]
         [HttpGet]
         public async Task<IActionResult> Delete(int? id)
         {
@@ -214,6 +227,9 @@ namespace Huellitas.Controllers
         }
 
         // POST: Mascotas/Delete/5
+        // Veterinario y Recepcionista pueden eliminar,
+        // siempre que no existan citas ni consultas relacionadas.
+        [Authorize(Roles = "Veterinario,Recepcionista")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -234,8 +250,10 @@ namespace Huellitas.Controllers
             if (cantidadCitas > 0 || cantidadConsultas > 0)
             {
                 var partes = new List<string>();
+
                 if (cantidadCitas > 0)
                     partes.Add($"{cantidadCitas} cita(s)");
+
                 if (cantidadConsultas > 0)
                     partes.Add($"{cantidadConsultas} consulta(s)");
 
@@ -255,6 +273,7 @@ namespace Huellitas.Controllers
             {
                 TempData["Error"] = "No se pudo eliminar la mascota porque tiene registros " +
                     "relacionados en el sistema. Elimine primero las citas y consultas asociadas.";
+
                 return RedirectToAction(nameof(Index));
             }
 

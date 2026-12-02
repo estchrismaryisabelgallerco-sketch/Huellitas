@@ -3,100 +3,184 @@
 
 @{
     ViewData["Title"] = "Mascotas";
+
+    bool puedeRegistrar = User.IsInRole("Recepcionista");
+
+    bool puedeGestionar =
+        User.IsInRole("Veterinario") ||
+        User.IsInRole("Recepcionista");
+
+    bool puedeVerHistorial =
+        User.IsInRole("Administrador") ||
+        User.IsInRole("Veterinario");
 }
 
-<div class="container mt-4">
+<div class="container py-4">
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <!-- Encabezado -->
+    <div class="d-flex flex-column flex-md-row
+                justify-content-between align-items-md-center mb-4">
+
         <div>
-            <h1>Mascotas</h1>
+            <h2 class="fw-bold text-dark mb-1">
+                Gestión de mascotas
+            </h2>
+
             <p class="text-muted mb-0">
                 Administración de mascotas registradas en HUELLITAS.
             </p>
         </div>
 
-        <a asp-action="Create" class="btn btn-primary">
-            Registrar mascota
-        </a>
+        @if (puedeRegistrar)
+        {
+            <div class="mt-3 mt-md-0">
+                <a asp-action="Create"
+                   class="btn btn-success px-4">
+                    Registrar mascota
+                </a>
+            </div>
+        }
+
     </div>
 
+    <!-- Mensaje de error -->
     @if (TempData["Error"] != null)
     {
-        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <div class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+
             @TempData["Error"]
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+
         </div>
     }
 
-    @if (!Model.Any())
-    {
-        <div class="alert alert-info">
-            Todavía no hay mascotas registradas.
+    <!-- Tabla de mascotas -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+
+        <div class="card-header bg-white border-0 p-3">
+            <h5 class="fw-bold mb-0">
+                Listado de mascotas
+            </h5>
+
+            <small class="text-muted">
+                Información de los pacientes registrados
+            </small>
         </div>
-    }
-    else
-    {
-        <div class="table-responsive">
-            <table class="table table-striped table-hover align-middle">
 
-                <thead class="table-dark">
-                    <tr>
-                        <th>Nombre</th>
-                        <th>Especie</th>
-                        <th>Raza</th>
-                        <th>Sexo</th>
-                        <th>Propietario</th>
-                        <th class="text-end">Acciones</th>
-                    </tr>
-                </thead>
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-responsive">
 
-                <tbody>
-                    @foreach (var mascota in Model)
-                    {
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead class="table-header-custom">
                         <tr>
-                            <td>@mascota.Nombre</td>
-                            <td>@mascota.Especie</td>
-                            <td>@mascota.Raza</td>
-                            <td>@mascota.Sexo</td>
+                            <th class="py-3 ps-3">Nombre</th>
+                            <th class="py-3">Especie</th>
+                            <th class="py-3">Raza</th>
+                            <th class="py-3">Sexo</th>
+                            <th class="py-3">Propietario</th>
 
-                            <td>
-                                @(mascota.Propietario != null
-                                    ? $"{mascota.Propietario.Nombres} {mascota.Propietario.Apellidos}"
-                                    : "Sin propietario")
-                            </td>
-
-                            <td class="text-end text-nowrap">
-
-                                @if (User.IsInRole("Administrador") ||
-                                     User.IsInRole("Veterinario"))
-                                {
-                                    <a asp-action="Historial"
-                                       asp-route-id="@mascota.Id"
-                                       class="btn btn-success btn-sm me-1">
-                                        <i class="bi bi-journal-medical"></i>
-                                        Historial clínico
-                                    </a>
-                                }
-
-                                <a asp-action="Edit"
-                                   asp-route-id="@mascota.Id"
-                                   class="btn btn-warning btn-sm me-1">
-                                    Editar
-                                </a>
-
-                                <a asp-action="Delete"
-                                   asp-route-id="@mascota.Id"
-                                   class="btn btn-danger btn-sm">
-                                    Eliminar
-                                </a>
-
-                            </td>
+                            @if (puedeVerHistorial || puedeGestionar)
+                            {
+                                <th class="py-3 text-center">Acciones</th>
+                            }
                         </tr>
-                    }
-                </tbody>
+                    </thead>
 
-            </table>
-        </div>
-    }
+                    <tbody>
+                        @foreach (var mascota in Model)
+                        {
+                            <tr>
+                                <td class="ps-3 fw-semibold">
+                                    @mascota.Nombre
+                                </td>
+
+                                <td>
+                                    @mascota.Especie
+                                </td>
+
+                                <td>
+                                    @mascota.Raza
+                                </td>
+
+                                <td>
+                                    @mascota.Sexo
+                                </td>
+
+                                <td>
+                                    @(mascota.Propietario != null
+                                        ? $"{mascota.Propietario.Nombres} {mascota.Propietario.Apellidos}"
+                                        : "Sin propietario")
+                                </td>
+
+                                @if (puedeVerHistorial || puedeGestionar)
+                                {
+                                    <td class="text-center text-nowrap">
+
+                                        @if (puedeVerHistorial)
+                                        {
+                                            <a asp-action="Historial"
+                                               asp-route-id="@mascota.Id"
+                                               class="btn btn-outline-success btn-sm me-1">
+                                                Historial clínico
+                                            </a>
+                                        }
+
+                                        @if (puedeGestionar)
+                                        {
+                                            <a asp-action="Edit"
+                                               asp-route-id="@mascota.Id"
+                                               class="btn btn-outline-warning btn-sm me-1">
+                                                Editar
+                                            </a>
+
+                                            <a asp-action="Delete"
+                                               asp-route-id="@mascota.Id"
+                                               class="btn btn-outline-danger btn-sm">
+                                                Eliminar
+                                            </a>
+                                        }
+
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+        else
+        {
+            <div class="text-center p-5">
+
+                <h5 class="fw-bold">
+                    No hay mascotas registradas
+                </h5>
+
+                <p class="text-muted mb-3">
+                    Cuando registres una mascota, aparecerá en este listado.
+                </p>
+
+                @if (puedeRegistrar)
+                {
+                    <a asp-action="Create"
+                       class="btn btn-success px-4">
+                        Registrar primera mascota
+                    </a>
+                }
+
+            </div>
+        }
+
+    </div>
 
 </div>

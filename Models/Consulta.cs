@@ -13,6 +13,10 @@ namespace Huellitas.Models
         // Una consulta puede existir sin una cita previa.
         public int? CitaId { get; set; }
 
+        // Veterinario responsable de la consulta.
+        [Required(ErrorMessage = "Debe asignar un veterinario responsable")]
+        public int PersonalId { get; set; }
+
         [Required(ErrorMessage = "La fecha y hora son obligatorias")]
         public DateTime FechaHora { get; set; }
 
@@ -37,5 +41,7 @@ namespace Huellitas.Models
         public Mascota? Mascota { get; set; }
 
         public Cita? Cita { get; set; }
+
+        public Personal? Personal { get; set; }
     }
 }

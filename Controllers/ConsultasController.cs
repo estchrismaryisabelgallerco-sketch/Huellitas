@@ -2,6 +2,7 @@
 using Huellitas.Data;
 using Huellitas.Models;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -12,57 +13,109 @@ namespace Huellitas.Controllers
     public class ConsultasController : Controller
     {
         private readonly HuellitasContext _context;
+        private readonly UserManager<IdentityUser> _userManager;
 
-        public ConsultasController(HuellitasContext context)
+        public ConsultasController(
+            HuellitasContext context,
+            UserManager<IdentityUser> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
 
-        // GET: Consultas
-        // Administrador y Veterinario pueden visualizar.
+        // ==========================================
+        // 1. LISTAR CONSULTAS
+        // ==========================================
+        // Administrador y Veterinario pueden consultar
+        // todas las consultas médicas.
         public async Task<IActionResult> Index()
         {
+            if (User.IsInRole("Veterinario"))
+            {
+                var personalActual = await ObtenerPersonalUsuarioActualAsync();
+                ViewBag.PersonalActualId = personalActual?.Id;
+            }
+            else
+            {
+                ViewBag.PersonalActualId = null;
+            }
+
             var consultas = await _context.Consultas
                 .Include(c => c.Mascota)
                     .ThenInclude(m => m!.Propietario)
                 .Include(c => c.Cita)
+                .Include(c => c.Personal)
                 .OrderByDescending(c => c.FechaHora)
                 .ToListAsync();
 
             return View(consultas);
         }
 
-        // GET: Consultas/Create
-        // Solo Veterinario.
+        // ==========================================
+        // 2. REGISTRAR CONSULTA - GET
+        // ==========================================
         [Authorize(Roles = "Veterinario")]
         public async Task<IActionResult> Create()
         {
-            await CargarListasAsync();
+            var personalActual = await ObtenerPersonalUsuarioActualAsync();
+
+            if (personalActual == null ||
+                personalActual.EstadoLaboral != "Activo")
+            {
+                TempData["Error"] =
+                    "No se encontró un registro de personal activo asociado a su cuenta.";
+
+                return RedirectToAction(nameof(Index));
+            }
+
+            await CargarListasAsync(personalActual.Id);
 
             return View();
         }
 
-        // POST: Consultas/Create
-        // Solo Veterinario.
+        // ==========================================
+        // 3. REGISTRAR CONSULTA - POST
+        // ==========================================
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Veterinario")]
         public async Task<IActionResult> Create(Consulta consulta)
         {
+            var personalActual = await ObtenerPersonalUsuarioActualAsync();
+
+            if (personalActual == null ||
+                personalActual.EstadoLaboral != "Activo")
+            {
+                return Forbid();
+            }
+
+            // El responsable se determina exclusivamente en el servidor.
+            consulta.PersonalId = personalActual.Id;
+
+            ModelState.Remove(nameof(Consulta.PersonalId));
             ModelState.Remove(nameof(Consulta.Mascota));
             ModelState.Remove(nameof(Consulta.Cita));
+            ModelState.Remove(nameof(Consulta.Personal));
 
             if (consulta.FechaHora == DateTime.MinValue)
             {
                 ModelState.AddModelError(
                     nameof(consulta.FechaHora),
-                    "Debe ingresar una fecha y hora válidas."
-                );
+                    "Debe ingresar una fecha y hora válidas.");
+            }
+
+            bool mascotaExiste = await _context.Mascotas
+                .AnyAsync(m => m.Id == consulta.MascotaId);
+
+            if (!mascotaExiste)
+            {
+                ModelState.AddModelError(
+                    nameof(consulta.MascotaId),
+                    "La mascota seleccionada no existe.");
             }
 
             Cita? citaSeleccionada = null;
 
-            // Validar la cita seleccionada.
             if (consulta.CitaId.HasValue)
             {
                 citaSeleccionada = await _context.Citas
@@ -72,8 +125,7 @@ namespace Huellitas.Controllers
                 {
                     ModelState.AddModelError(
                         nameof(consulta.CitaId),
-                        "La cita seleccionada no existe."
-                    );
+                        "La cita seleccionada no existe.");
                 }
                 else
                 {
@@ -81,16 +133,22 @@ namespace Huellitas.Controllers
                     {
                         ModelState.AddModelError(
                             nameof(consulta.CitaId),
-                            "La cita no pertenece a la mascota seleccionada."
-                        );
+                            "La cita no pertenece a la mascota seleccionada.");
                     }
 
-                    if (citaSeleccionada.Estado == "Cancelada")
+                    if (citaSeleccionada.PersonalId != personalActual.Id)
                     {
                         ModelState.AddModelError(
                             nameof(consulta.CitaId),
-                            "No se puede asociar una cita cancelada."
-                        );
+                            "Solo puede asociar citas asignadas a usted.");
+                    }
+
+                    if (citaSeleccionada.Estado != "Pendiente" &&
+                        citaSeleccionada.Estado != "Confirmada")
+                    {
+                        ModelState.AddModelError(
+                            nameof(consulta.CitaId),
+                            "Solo se pueden asociar citas pendientes o confirmadas.");
                     }
 
                     bool citaYaUtilizada = await _context.Consultas
@@ -100,30 +158,15 @@ namespace Huellitas.Controllers
                     {
                         ModelState.AddModelError(
                             nameof(consulta.CitaId),
-                            "Esta cita ya tiene una consulta registrada."
-                        );
+                            "Esta cita ya tiene una consulta registrada.");
                     }
                 }
             }
 
-            // Validar que la mascota exista.
-            bool mascotaExiste = await _context.Mascotas
-                .AnyAsync(m => m.Id == consulta.MascotaId);
-
-            if (!mascotaExiste)
-            {
-                ModelState.AddModelError(
-                    nameof(consulta.MascotaId),
-                    "La mascota seleccionada no existe."
-                );
-            }
-
             if (ModelState.IsValid)
             {
-                // Registrar la consulta.
                 _context.Consultas.Add(consulta);
 
-                // Cambiar automáticamente la cita a Atendida.
                 if (citaSeleccionada != null)
                 {
                     citaSeleccionada.Estado = "Atendida";
@@ -135,36 +178,50 @@ namespace Huellitas.Controllers
             }
 
             await CargarListasAsync(
+                personalActual.Id,
                 consulta.MascotaId,
-                consulta.CitaId
-            );
+                consulta.CitaId);
 
             return View(consulta);
         }
 
-        // GET: Consultas/Edit/5
-        // Solo Veterinario.
+        // ==========================================
+        // 4. EDITAR CONSULTA - GET
+        // ==========================================
+        // El veterinario solo puede editar sus consultas.
         [Authorize(Roles = "Veterinario")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
                 return NotFound();
 
-            var consulta = await _context.Consultas.FindAsync(id);
+            var personalActual = await ObtenerPersonalUsuarioActualAsync();
+
+            if (personalActual == null ||
+                personalActual.EstadoLaboral != "Activo")
+            {
+                return Forbid();
+            }
+
+            var consulta = await _context.Consultas
+                .FirstOrDefaultAsync(c =>
+                    c.Id == id &&
+                    c.PersonalId == personalActual.Id);
 
             if (consulta == null)
                 return NotFound();
 
             await CargarListasAsync(
+                personalActual.Id,
                 consulta.MascotaId,
-                consulta.CitaId
-            );
+                consulta.CitaId);
 
             return View(consulta);
         }
 
-        // POST: Consultas/Edit/5
-        // Solo Veterinario.
+        // ==========================================
+        // 5. EDITAR CONSULTA - POST
+        // ==========================================
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Veterinario")]
@@ -173,20 +230,50 @@ namespace Huellitas.Controllers
             if (id != consulta.Id)
                 return NotFound();
 
+            var personalActual = await ObtenerPersonalUsuarioActualAsync();
+
+            if (personalActual == null ||
+                personalActual.EstadoLaboral != "Activo")
+            {
+                return Forbid();
+            }
+
+            // Buscar únicamente una consulta del veterinario actual.
+            var consultaExistente = await _context.Consultas
+                .FirstOrDefaultAsync(c =>
+                    c.Id == id &&
+                    c.PersonalId == personalActual.Id);
+
+            if (consultaExistente == null)
+                return NotFound();
+
+            // No aceptar cambios de responsable desde el formulario.
+            consulta.PersonalId = personalActual.Id;
+
+            ModelState.Remove(nameof(Consulta.PersonalId));
             ModelState.Remove(nameof(Consulta.Mascota));
             ModelState.Remove(nameof(Consulta.Cita));
+            ModelState.Remove(nameof(Consulta.Personal));
 
             if (consulta.FechaHora == DateTime.MinValue)
             {
                 ModelState.AddModelError(
                     nameof(consulta.FechaHora),
-                    "Debe ingresar una fecha y hora válidas."
-                );
+                    "Debe ingresar una fecha y hora válidas.");
+            }
+
+            bool mascotaExiste = await _context.Mascotas
+                .AnyAsync(m => m.Id == consulta.MascotaId);
+
+            if (!mascotaExiste)
+            {
+                ModelState.AddModelError(
+                    nameof(consulta.MascotaId),
+                    "La mascota seleccionada no existe.");
             }
 
             Cita? citaSeleccionada = null;
 
-            // Validar la cita seleccionada.
             if (consulta.CitaId.HasValue)
             {
                 citaSeleccionada = await _context.Citas
@@ -196,8 +283,7 @@ namespace Huellitas.Controllers
                 {
                     ModelState.AddModelError(
                         nameof(consulta.CitaId),
-                        "La cita seleccionada no existe."
-                    );
+                        "La cita seleccionada no existe.");
                 }
                 else
                 {
@@ -205,57 +291,49 @@ namespace Huellitas.Controllers
                     {
                         ModelState.AddModelError(
                             nameof(consulta.CitaId),
-                            "La cita no pertenece a la mascota seleccionada."
-                        );
+                            "La cita no pertenece a la mascota seleccionada.");
                     }
 
-                    if (citaSeleccionada.Estado == "Cancelada")
+                    if (citaSeleccionada.PersonalId != personalActual.Id)
                     {
                         ModelState.AddModelError(
                             nameof(consulta.CitaId),
-                            "No se puede asociar una cita cancelada."
-                        );
+                            "Solo puede asociar citas asignadas a usted.");
+                    }
+
+                    bool esLaMismaCita =
+                        consultaExistente.CitaId == citaSeleccionada.Id;
+
+                    bool estadoElegible =
+                        citaSeleccionada.Estado == "Pendiente" ||
+                        citaSeleccionada.Estado == "Confirmada";
+
+                    if (!esLaMismaCita && !estadoElegible)
+                    {
+                        ModelState.AddModelError(
+                            nameof(consulta.CitaId),
+                            "La nueva cita debe estar pendiente o confirmada.");
                     }
 
                     bool citaYaUtilizada = await _context.Consultas
                         .AnyAsync(c =>
-                            c.CitaId == consulta.CitaId &&
-                            c.Id != consulta.Id
-                        );
+                            c.CitaId == citaSeleccionada.Id &&
+                            c.Id != consultaExistente.Id);
 
                     if (citaYaUtilizada)
                     {
                         ModelState.AddModelError(
                             nameof(consulta.CitaId),
-                            "Esta cita ya está asociada a otra consulta."
-                        );
+                            "Esta cita ya está asociada a otra consulta.");
                     }
                 }
             }
 
-            // Validar que la mascota exista.
-            bool mascotaExiste = await _context.Mascotas
-                .AnyAsync(m => m.Id == consulta.MascotaId);
-
-            if (!mascotaExiste)
-            {
-                ModelState.AddModelError(
-                    nameof(consulta.MascotaId),
-                    "La mascota seleccionada no existe."
-                );
-            }
-
             if (ModelState.IsValid)
             {
-                var consultaExistente = await _context.Consultas
-                    .FindAsync(id);
-
-                if (consultaExistente == null)
-                    return NotFound();
-
-                // Actualizar los datos de la consulta.
                 consultaExistente.MascotaId = consulta.MascotaId;
                 consultaExistente.CitaId = consulta.CitaId;
+                consultaExistente.PersonalId = personalActual.Id;
                 consultaExistente.FechaHora = consulta.FechaHora;
                 consultaExistente.Motivo = consulta.Motivo;
                 consultaExistente.Sintomas = consulta.Sintomas;
@@ -263,7 +341,8 @@ namespace Huellitas.Controllers
                 consultaExistente.Tratamiento = consulta.Tratamiento;
                 consultaExistente.Observaciones = consulta.Observaciones;
 
-                // La cita asociada debe quedar atendida.
+                // La nueva cita queda atendida.
+                // La cita anterior conserva su estado histórico.
                 if (citaSeleccionada != null)
                 {
                     citaSeleccionada.Estado = "Atendida";
@@ -275,24 +354,38 @@ namespace Huellitas.Controllers
             }
 
             await CargarListasAsync(
+                personalActual.Id,
                 consulta.MascotaId,
-                consulta.CitaId
-            );
+                consulta.CitaId);
 
             return View(consulta);
         }
 
-        // GET: Consultas/Details/5
-        // Administrador y Veterinario pueden visualizar.
+        // ==========================================
+        // 6. DETALLES DE CONSULTA
+        // ==========================================
+        // Administrador y Veterinario pueden consultar
+        // cualquier consulta médica.
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
                 return NotFound();
 
+            if (User.IsInRole("Veterinario"))
+            {
+                var personalActual = await ObtenerPersonalUsuarioActualAsync();
+                ViewBag.PersonalActualId = personalActual?.Id;
+            }
+            else
+            {
+                ViewBag.PersonalActualId = null;
+            }
+
             var consulta = await _context.Consultas
                 .Include(c => c.Mascota)
                     .ThenInclude(m => m!.Propietario)
                 .Include(c => c.Cita)
+                .Include(c => c.Personal)
                 .FirstOrDefaultAsync(c => c.Id == id);
 
             if (consulta == null)
@@ -301,19 +394,30 @@ namespace Huellitas.Controllers
             return View(consulta);
         }
 
-        // GET: Consultas/Delete/5
-        // Solo Veterinario.
+        // ==========================================
+        // 7. CONFIRMAR ELIMINACIÓN - GET
+        // ==========================================
         [Authorize(Roles = "Veterinario")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
                 return NotFound();
 
+            var personalActual = await ObtenerPersonalUsuarioActualAsync();
+
+            if (personalActual == null ||
+                personalActual.EstadoLaboral != "Activo")
+            {
+                return Forbid();
+            }
+
             var consulta = await _context.Consultas
                 .Include(c => c.Mascota)
                     .ThenInclude(m => m!.Propietario)
                 .Include(c => c.Cita)
-                .FirstOrDefaultAsync(c => c.Id == id);
+                .FirstOrDefaultAsync(c =>
+                    c.Id == id &&
+                    c.PersonalId == personalActual.Id);
 
             if (consulta == null)
                 return NotFound();
@@ -321,18 +425,31 @@ namespace Huellitas.Controllers
             return View(consulta);
         }
 
-        // POST: Consultas/Delete/5
-        // Solo Veterinario.
+        // ==========================================
+        // 8. ELIMINAR CONSULTA - POST
+        // ==========================================
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Veterinario")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            var consulta = await _context.Consultas.FindAsync(id);
+            var personalActual = await ObtenerPersonalUsuarioActualAsync();
+
+            if (personalActual == null ||
+                personalActual.EstadoLaboral != "Activo")
+            {
+                return Forbid();
+            }
+
+            var consulta = await _context.Consultas
+                .FirstOrDefaultAsync(c =>
+                    c.Id == id &&
+                    c.PersonalId == personalActual.Id);
 
             if (consulta == null)
                 return NotFound();
 
+            // La cita asociada conserva el estado Atendida.
             _context.Consultas.Remove(consulta);
 
             await _context.SaveChangesAsync();
@@ -340,12 +457,27 @@ namespace Huellitas.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // Cargar listas desplegables.
+        // ==========================================
+        // MÉTODOS PRIVADOS DE APOYO
+        // ==========================================
+
+        private async Task<Personal?> ObtenerPersonalUsuarioActualAsync()
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+                return null;
+
+            return await _context.Personal
+                .AsNoTracking()
+                .FirstOrDefaultAsync(p => p.IdentityUserId == user.Id);
+        }
+
         private async Task CargarListasAsync(
+            int personalId,
             int? mascotaSeleccionada = null,
             int? citaSeleccionada = null)
         {
-            // Cargar mascotas con sus propietarios.
             var mascotas = await _context.Mascotas
                 .Include(m => m.Propietario)
                 .OrderBy(m => m.Nombre)
@@ -356,21 +488,31 @@ namespace Huellitas.Controllers
                 {
                     m.Id,
                     NombreCompleto = m.Nombre + " - " +
-                        m.Propietario!.Nombres + " " +
-                        m.Propietario.Apellidos
+                        (m.Propietario != null
+                            ? m.Propietario.Nombres + " " +
+                              m.Propietario.Apellidos
+                            : "Sin propietario")
                 }),
                 "Id",
                 "NombreCompleto",
                 mascotaSeleccionada
             );
 
-            // Cargar citas no canceladas y todavía disponibles.
+            // Solo se muestran citas del veterinario actual.
+            // Se incluyen citas disponibles y la cita actual en edición.
             var citas = await _context.Citas
                 .Include(c => c.Mascota)
                 .Where(c =>
-                    c.Estado != "Cancelada" &&
-                    (!_context.Consultas.Any(x => x.CitaId == c.Id) ||
-                     c.Id == citaSeleccionada)
+                    c.PersonalId == personalId &&
+                    (
+                        c.Estado == "Pendiente" ||
+                        c.Estado == "Confirmada" ||
+                        c.Id == citaSeleccionada
+                    ) &&
+                    (
+                        !_context.Consultas.Any(x => x.CitaId == c.Id) ||
+                        c.Id == citaSeleccionada
+                    )
                 )
                 .OrderByDescending(c => c.FechaHora)
                 .ToListAsync();

@@ -1,114 +1,425 @@
+
 @model IEnumerable<Huellitas.Models.Cita>
 
 @{
     ViewData["Title"] = "Citas";
+
     bool esAdministrador = User.IsInRole("Administrador");
 }
 
-<h1>Gestión de Citas</h1>
+<style>
+    .citas-page {
+        padding: 28px 0;
+    }
 
-@if (!esAdministrador)
-{
-    <p>
-        <a asp-action="Create" class="btn btn-primary">
-            Registrar nueva cita
-        </a>
-    </p>
-}
+    .citas-header {
+        margin-bottom: 28px;
+    }
 
-@if (TempData["Error"] != null)
-{
-    <div class="alert alert-danger alert-dismissible fade show">
-        @TempData["Error"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    .citas-title {
+        color: #183B38;
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 6px;
+    }
+
+    .citas-subtitle {
+        color: #71817F;
+        margin-bottom: 0;
+        font-size: 0.95rem;
+    }
+
+    .btn-citas-primary {
+        background-color: #167D75;
+        border: 1px solid #167D75;
+        color: white;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: background-color 0.2s ease;
+    }
+
+    .btn-citas-primary:hover {
+        background-color: #11665F;
+        border-color: #11665F;
+        color: white;
+    }
+
+    .citas-card {
+        background-color: #FFFFFF;
+        border: 1px solid #E5ECEA;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 3px 12px rgba(25, 65, 60, 0.05);
+    }
+
+    .citas-card-header {
+        padding: 20px 22px;
+        border-bottom: 1px solid #E9EFED;
+        background-color: #FFFFFF;
+    }
+
+    .citas-card-title {
+        color: #183B38;
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    .citas-card-description {
+        color: #82908E;
+        font-size: 0.85rem;
+        margin-bottom: 0;
+    }
+
+    .citas-table {
+        margin-bottom: 0;
+        min-width: 1050px;
+    }
+
+    .citas-table thead th {
+        background-color: #176B5B;
+        color: #FFFFFF;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        padding: 15px 13px;
+        border: none;
+        white-space: nowrap;
+    }
+
+    .citas-table tbody td {
+        padding: 15px 13px;
+        color: #52615F;
+        font-size: 0.88rem;
+        border-bottom: 1px solid #EDF1F0;
+        vertical-align: middle;
+    }
+
+    .citas-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .citas-table tbody tr:hover {
+        background-color: #F5FAF8;
+    }
+
+    .cita-mascota {
+        color: #244B46;
+        font-weight: 700;
+    }
+
+    .cita-fecha {
+        color: #425B57;
+        white-space: nowrap;
+        font-weight: 500;
+    }
+
+    .cita-motivo {
+        min-width: 150px;
+        max-width: 230px;
+    }
+
+    .cita-estado {
+        display: inline-block;
+        min-width: 90px;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    .estado-atendida {
+        background-color: #DDF3E6;
+        color: #237747;
+    }
+
+    .estado-cancelada {
+        background-color: #FCE4E4;
+        color: #B93838;
+    }
+
+    .estado-confirmada {
+        background-color: #E1EDFC;
+        color: #285E9D;
+    }
+
+    .estado-pendiente {
+        background-color: #FFF2D5;
+        color: #946313;
+    }
+
+    .estado-otro {
+        background-color: #E9ECEF;
+        color: #59636B;
+    }
+
+    .btn-cita-editar {
+        color: #946313;
+        background-color: #FFF7E5;
+        border: 1px solid #F1DFB8;
+    }
+
+    .btn-cita-editar:hover {
+        color: #FFFFFF;
+        background-color: #B8862D;
+        border-color: #B8862D;
+    }
+
+    .btn-cita-eliminar {
+        color: #B93838;
+        background-color: #FFF0F0;
+        border: 1px solid #F2D0D0;
+    }
+
+    .btn-cita-eliminar:hover {
+        color: #FFFFFF;
+        background-color: #B93838;
+        border-color: #B93838;
+    }
+
+    .btn-cita-editar,
+    .btn-cita-eliminar {
+        border-radius: 6px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 6px 10px;
+        transition: 0.2s ease;
+    }
+
+    .citas-empty {
+        padding: 55px 20px;
+        text-align: center;
+    }
+
+    .citas-empty-title {
+        color: #244B46;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .citas-empty-text {
+        color: #82908E;
+        font-size: 0.9rem;
+        margin-bottom: 0;
+    }
+
+    .citas-footer {
+        padding: 13px 22px;
+        border-top: 1px solid #E9EFED;
+        background-color: #FAFCFB;
+        color: #82908E;
+        font-size: 0.8rem;
+    }
+
+    @@media (max-width: 767.98px) {
+        .citas-page {
+            padding: 20px 0;
+        }
+
+        .citas-title {
+            font-size: 1.5rem;
+        }
+
+        .citas-card-header {
+            padding: 17px;
+        }
+    }
+</style>
+
+<div class="container-fluid px-3 px-lg-4 citas-page">
+
+    <!-- Encabezado -->
+    <div class="d-flex flex-column flex-md-row
+                justify-content-between align-items-md-center citas-header">
+
+        <div>
+            <h2 class="citas-title">
+                Gestión de citas
+            </h2>
+
+            <p class="citas-subtitle">
+                Consulta y administra las citas veterinarias de HUELLITAS.
+            </p>
+        </div>
+
+        @if (!esAdministrador)
+        {
+            <div class="mt-3 mt-md-0">
+                <a asp-action="Create" class="btn btn-citas-primary">
+                    + Registrar nueva cita
+                </a>
+            </div>
+        }
+
     </div>
-}
 
-@if (!Model.Any())
-{
-    <div class="alert alert-info">
-        No hay citas registradas todavía.
+    <!-- Mensaje de error -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show mb-4"
+             role="alert">
+
+            @TempData["Error"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Cerrar">
+            </button>
+        </div>
+    }
+
+    <!-- Listado -->
+    <div class="citas-card">
+
+        <div class="citas-card-header">
+            <h5 class="citas-card-title">
+                Listado de citas
+            </h5>
+
+            <p class="citas-card-description">
+                Información de las citas veterinarias registradas en el sistema.
+            </p>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-responsive">
+
+                <table class="table citas-table">
+
+                    <thead>
+                        <tr>
+                            <th class="ps-4">Mascota</th>
+                            <th>Propietario</th>
+                            <th>Veterinario</th>
+                            <th>Fecha y hora</th>
+                            <th>Motivo</th>
+                            <th class="text-center">Estado</th>
+                            <th>Consultorio</th>
+
+                            @if (!esAdministrador)
+                            {
+                                <th class="text-center">Acciones</th>
+                            }
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var cita in Model)
+                        {
+                            var estado = cita.Estado.ToString();
+
+                            var claseEstado = estado switch
+                            {
+                                "Atendida" => "estado-atendida",
+                                "Cancelada" => "estado-cancelada",
+                                "Confirmada" => "estado-confirmada",
+                                "Pendiente" => "estado-pendiente",
+                                _ => "estado-otro"
+                            };
+
+                            <tr>
+                                <td class="ps-4">
+                                    <span class="cita-mascota">
+                                        @(cita.Mascota?.Nombre ?? "Sin mascota")
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @(cita.Mascota?.Propietario != null
+                                        ? cita.Mascota.Propietario.Nombres + " " +
+                                          cita.Mascota.Propietario.Apellidos
+                                        : "Sin propietario")
+                                </td>
+
+                                <td>
+                                    @(cita.Personal != null
+                                        ? $"{cita.Personal.Nombres} {cita.Personal.Apellidos}"
+                                        : "Sin asignar")
+                                </td>
+
+                                <td>
+                                    <span class="cita-fecha">
+                                        @cita.FechaHora.ToString("dd/MM/yyyy HH:mm")
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="cita-motivo">
+                                        @cita.Motivo
+                                    </div>
+                                </td>
+
+                                <td class="text-center">
+                                    <span class="cita-estado @claseEstado">
+                                        @estado
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @if (cita.NumeroConsultorio >= 1 &&
+                                         cita.NumeroConsultorio <= 3)
+                                    {
+                                        <span>
+                                            Consultorio @cita.NumeroConsultorio
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">
+                                            Sin asignar
+                                        </span>
+                                    }
+                                </td>
+
+                                @if (!esAdministrador)
+                                {
+                                    <td class="text-center text-nowrap">
+
+                                        <a asp-action="Edit"
+                                           asp-route-id="@cita.Id"
+                                           class="btn btn-cita-editar me-1">
+                                            Editar
+                                        </a>
+
+                                        <a asp-action="Delete"
+                                           asp-route-id="@cita.Id"
+                                           class="btn btn-cita-eliminar">
+                                            Eliminar
+                                        </a>
+
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="citas-footer">
+                Total de citas mostradas: <strong>@Model.Count()</strong>
+            </div>
+        }
+        else
+        {
+            <div class="citas-empty">
+
+                <h5 class="citas-empty-title">
+                    No hay citas registradas
+                </h5>
+
+                <p class="citas-empty-text">
+                    Las citas registradas aparecerán en este listado.
+                </p>
+
+            </div>
+        }
+
     </div>
-}
-else
-{
-    <table class="table table-striped table-hover align-middle">
-        <thead>
-            <tr>
-                <th>Mascota</th>
-                <th>Propietario</th>
-                <th>Veterinario</th>
-                <th>Fecha y hora</th>
-                <th>Motivo</th>
-                <th>Estado</th>
-                <th>Consultorio</th>
-                @if (!esAdministrador)
-                {
-                    <th class="text-center">Acciones</th>
-                }
-            </tr>
-        </thead>
 
-        <tbody>
-            @foreach (var cita in Model)
-            {
-                <tr>
-                    <td>
-                        @(cita.Mascota?.Nombre ?? "Sin mascota")
-                    </td>
-
-                    <td>
-                        @(cita.Mascota?.Propietario != null
-                            ? cita.Mascota.Propietario.Nombres + " " +
-                              cita.Mascota.Propietario.Apellidos
-                            : "Sin propietario")
-                    </td>
-
-                    <td>
-                        @(cita.Personal != null
-                            ? $"{cita.Personal.Nombres} {cita.Personal.Apellidos}"
-                            : "Sin asignar")
-                    </td>
-
-                    <td>
-                        @cita.FechaHora.ToString("dd/MM/yyyy HH:mm")
-                    </td>
-
-                    <td>@cita.Motivo</td>
-
-                    <td>
-                        @cita.Estado
-                    </td>
-
-                    <td>
-                        @if (cita.NumeroConsultorio >= 1 && cita.NumeroConsultorio <= 3)
-                        {
-                            <span>Consultorio @cita.NumeroConsultorio</span>
-                        }
-                        else
-                        {
-                            <span class="text-muted">Sin asignar</span>
-                        }
-                    </td>
-
-                    @if (!esAdministrador)
-                    {
-                        <td class="text-center">
-                            <a asp-action="Edit"
-                               asp-route-id="@cita.Id"
-                               class="btn btn-warning btn-sm">
-                                Editar
-                            </a>
-
-                            <a asp-action="Delete"
-                               asp-route-id="@cita.Id"
-                               class="btn btn-danger btn-sm">
-                                Eliminar
-                            </a>
-                        </td>
-                    }
-                </tr>
-            }
-        </tbody>
-    </table>
-}
+</div>

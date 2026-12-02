@@ -22,8 +22,16 @@ public class HomeController : Controller
         _context = context;
     }
 
+    [AllowAnonymous]
     public async Task<IActionResult> Index()
     {
+        // Los visitantes solo pueden ver la bienvenida.
+        // No se cargan estadísticas sin iniciar sesión.
+        if (User.Identity?.IsAuthenticated != true)
+        {
+            return View();
+        }
+
         // Indicadores generales: datos reales de MariaDB.
         ViewBag.TotalPropietarios =
             await _context.Propietarios.CountAsync();
@@ -49,7 +57,7 @@ public class HomeController : Controller
             .ToListAsync();
 
         // Incluimos todos los estados, incluso si tienen cero citas.
-        string[] estados = 
+        string[] estados =
         {
             "Pendiente",
             "Confirmada",

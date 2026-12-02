@@ -26,7 +26,8 @@ namespace Huellitas.Controllers
         }
 
         // GET: Propietarios/Create
-        [Authorize(Roles = "Administrador,Recepcionista")]
+        // Solo el Recepcionista puede registrar propietarios.
+        [Authorize(Roles = "Recepcionista")]
         [HttpGet]
         public IActionResult Create()
         {
@@ -34,7 +35,7 @@ namespace Huellitas.Controllers
         }
 
         // POST: Propietarios/Create
-        [Authorize(Roles = "Administrador,Recepcionista")]
+        [Authorize(Roles = "Recepcionista")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Propietario propietario)
@@ -50,7 +51,7 @@ namespace Huellitas.Controllers
         }
 
         // GET: Propietarios/Edit/5
-        [Authorize(Roles = "Administrador,Recepcionista")]
+        [Authorize(Roles = "Recepcionista")]
         [HttpGet]
         public async Task<IActionResult> Edit(int? id)
         {
@@ -70,7 +71,7 @@ namespace Huellitas.Controllers
         }
 
         // POST: Propietarios/Edit/5
-        [Authorize(Roles = "Administrador,Recepcionista")]
+        [Authorize(Roles = "Recepcionista")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, Propietario propietario)
@@ -91,7 +92,7 @@ namespace Huellitas.Controllers
         }
 
         // GET: Propietarios/Delete/5
-        [Authorize(Roles = "Administrador,Recepcionista")]
+        [Authorize(Roles = "Recepcionista")]
         [HttpGet]
         public async Task<IActionResult> Delete(int? id)
         {
@@ -112,7 +113,7 @@ namespace Huellitas.Controllers
         }
 
         // POST: Propietarios/Delete/5
-        [Authorize(Roles = "Administrador,Recepcionista")]
+        [Authorize(Roles = "Recepcionista")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)

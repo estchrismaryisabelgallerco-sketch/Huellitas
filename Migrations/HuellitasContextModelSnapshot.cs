@@ -92,6 +92,9 @@ namespace Huellitas.Migrations
                         .HasMaxLength(1500)
                         .HasColumnType("varchar(1500)");
 
+                    b.Property<int>("PersonalId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Sintomas")
                         .HasMaxLength(1000)
                         .HasColumnType("varchar(1000)");
@@ -106,6 +109,8 @@ namespace Huellitas.Migrations
                         .IsUnique();
 
                     b.HasIndex("MascotaId");
+
+                    b.HasIndex("PersonalId");
 
                     b.ToTable("Consultas");
                 });
@@ -495,9 +500,17 @@ namespace Huellitas.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Huellitas.Models.Personal", "Personal")
+                        .WithMany()
+                        .HasForeignKey("PersonalId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.Navigation("Cita");
 
                     b.Navigation("Mascota");
+
+                    b.Navigation("Personal");
                 });
 
             modelBuilder.Entity("Huellitas.Models.HorarioPersonal", b =>

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Huellitas")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1a9f611ce4e763722648bd7c7dec6a8adcde4f0a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2188c4504e22d787243d2b28101aee06aa321ebf")]
 [assembly: System.Reflection.AssemblyProductAttribute("Huellitas")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Huellitas")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -65,6 +65,13 @@ namespace Huellitas.Data
                 .HasForeignKey<Consulta>(c => c.CitaId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            // Relación Personal - Consulta
+            modelBuilder.Entity<Consulta>()
+                .HasOne(c => c.Personal)
+                .WithMany()
+                .HasForeignKey(c => c.PersonalId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             // Relación IdentityUser - Personal (uno a uno)
             modelBuilder.Entity<Personal>()
                 .HasOne(p => p.Usuario)

@@ -125,7 +125,6 @@ C:\Users\josel\Huellitas\obj\Release\net9.0\rjsmcshtml.dswa.cache.json
 C:\Users\josel\Huellitas\obj\Release\net9.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 C:\Users\josel\Huellitas\obj\Release\net9.0\scopedcss\bundle\Huellitas.styles.css
 C:\Users\josel\Huellitas\obj\Release\net9.0\scopedcss\projectbundle\Huellitas.bundle.scp.css
-C:\Users\josel\Huellitas\obj\Release\net9.0\compressed\uwb9d4jhb2-b9sayid5wm.gz
 C:\Users\josel\Huellitas\obj\Release\net9.0\compressed\7ym7x63lbw-61n19gt1b8.gz
 C:\Users\josel\Huellitas\obj\Release\net9.0\compressed\740190ol9r-xtxxf3hu2r.gz
 C:\Users\josel\Huellitas\obj\Release\net9.0\compressed\99o9unu52s-bqjiyaj88i.gz
@@ -187,8 +186,6 @@ C:\Users\josel\Huellitas\obj\Release\net9.0\compressed\li8czfpqif-2z0ns9nrw6.gz
 C:\Users\josel\Huellitas\obj\Release\net9.0\compressed\jcry67lfxb-muycvpuwrr.gz
 C:\Users\josel\Huellitas\obj\Release\net9.0\compressed\n8nkdm70xv-87fc7y1x7t.gz
 C:\Users\josel\Huellitas\obj\Release\net9.0\compressed\ywez3ttqw5-mlv21k5csn.gz
-C:\Users\josel\Huellitas\obj\Release\net9.0\compressed\ium13jnwab-u2e39unlsc.gz
-C:\Users\josel\Huellitas\obj\Release\net9.0\compressed\8h7vfltz6l-u2e39unlsc.gz
 C:\Users\josel\Huellitas\obj\Release\net9.0\staticwebassets.build.json
 C:\Users\josel\Huellitas\obj\Release\net9.0\staticwebassets.build.json.cache
 C:\Users\josel\Huellitas\obj\Release\net9.0\staticwebassets.development.json
@@ -199,3 +196,8 @@ C:\Users\josel\Huellitas\obj\Release\net9.0\refint\Huellitas.dll
 C:\Users\josel\Huellitas\obj\Release\net9.0\Huellitas.pdb
 C:\Users\josel\Huellitas\obj\Release\net9.0\Huellitas.genruntimeconfig.cache
 C:\Users\josel\Huellitas\obj\Release\net9.0\ref\Huellitas.dll
+C:\Users\josel\Huellitas\obj\Release\net9.0\Huellitas.sourcelink.json
+C:\Users\josel\Huellitas\obj\Release\net9.0\compressed\7ybt277qxo-l6ph7kqjor.gz
+C:\Users\josel\Huellitas\obj\Release\net9.0\compressed\uwb9d4jhb2-s1qyfe5zrd.gz
+C:\Users\josel\Huellitas\obj\Release\net9.0\compressed\ium13jnwab-kzthzkljzx.gz
+C:\Users\josel\Huellitas\obj\Release\net9.0\compressed\8h7vfltz6l-kzthzkljzx.gz

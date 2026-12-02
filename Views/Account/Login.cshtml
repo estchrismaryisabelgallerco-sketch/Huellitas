@@ -5,17 +5,147 @@
     ViewData["Title"] = "Iniciar sesión";
 }
 
-<div class="container d-flex justify-content-center align-items-center"
-     style="min-height: 75vh;">
+<style>
+    /* =========================================
+       HUELLITAS - FORMULARIO DE ACCESO
+       Diseño institucional sin imágenes ni logos
+       ========================================= */
 
-    <div class="card shadow p-4" style="width: 100%; max-width: 430px;">
+    .login-page {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 35px 18px;
+        background: #F3F5F4;
+    }
 
-        <div class="text-center mb-4">
-            <h2 class="fw-bold">HUELLITAS</h2>
-            <p class="text-muted">Sistema de gestión veterinaria</p>
-        </div>
+    .login-card {
+        width: 100%;
+        max-width: 490px;
+        padding: 42px 45px;
+        border: 1px solid #E2E9E5;
+        border-radius: 18px;
+        background: #FFFFFF;
+        box-shadow: 0 10px 30px rgba(37,55,70,.06);
+    }
 
-        <h4 class="text-center mb-4">Iniciar sesión</h4>
+    .login-heading {
+        margin-bottom: 9px;
+        color: #253746;
+        font-size: 1.85rem;
+        font-weight: 800;
+        text-align: center;
+    }
+
+    .login-subheading {
+        margin-bottom: 32px;
+        color: #718078;
+        font-size: .94rem;
+        line-height: 1.6;
+        text-align: center;
+    }
+
+    .login-divider {
+        width: 48px;
+        height: 4px;
+        margin: 0 auto 24px;
+        border-radius: 5px;
+        background: #167D75;
+    }
+
+    .login-card .form-label {
+        margin-bottom: 8px;
+        color: #344A43;
+        font-size: .91rem;
+        font-weight: 650;
+    }
+
+    .login-card .form-control {
+        min-height: 47px;
+        border: 1px solid #DCE5E0;
+        border-radius: 9px;
+        background: #FAFCFB;
+        color: #253746;
+    }
+
+    .login-card .form-control:focus {
+        border-color: #167D75;
+        background: #FFFFFF;
+        box-shadow: 0 0 0 3px rgba(22,125,117,.12);
+    }
+
+    .login-card .form-check-input:checked {
+        border-color: #167D75;
+        background-color: #167D75;
+    }
+
+    .login-submit {
+        width: 100%;
+        min-height: 48px;
+        margin-top: 8px;
+        border: none;
+        border-radius: 9px;
+        background: #167D75;
+        color: #FFFFFF;
+        font-weight: 700;
+        transition: background .2s ease;
+    }
+
+    .login-submit:hover {
+        background: #11665F;
+        color: #FFFFFF;
+    }
+
+    .login-back-link {
+        display: block;
+        margin-top: 23px;
+        color: #167D75;
+        font-size: .9rem;
+        font-weight: 600;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    .login-back-link:hover {
+        color: #11665F;
+        text-decoration: underline;
+    }
+
+    .login-footer {
+        margin-top: 30px;
+        padding-top: 18px;
+        border-top: 1px solid #E8EEEA;
+        color: #8A9891;
+        font-size: .8rem;
+        text-align: center;
+    }
+
+    @@media (max-width: 575.98px) {
+        .login-card {
+            padding: 32px 24px;
+        }
+
+        .login-heading {
+            font-size: 1.6rem;
+        }
+    }
+</style>
+
+<div class="login-page">
+
+    <section class="login-card">
+
+        <div class="login-divider"></div>
+
+        <h1 class="login-heading">
+            Iniciar sesión
+        </h1>
+
+        <p class="login-subheading">
+            Ingresa tus credenciales para acceder al sistema
+            de gestión veterinaria.
+        </p>
 
         <form asp-controller="Account"
               asp-action="Login"
@@ -23,9 +153,11 @@
               method="post">
 
             <div asp-validation-summary="ModelOnly"
-                 class="text-danger mb-3"></div>
+                 class="text-danger small mb-3"
+                 role="alert"></div>
 
-            <div class="mb-3">
+            <div class="mb-4">
+
                 <label asp-for="Email" class="form-label">
                     Correo electrónico
                 </label>
@@ -36,10 +168,12 @@
                        autocomplete="username" />
 
                 <span asp-validation-for="Email"
-                      class="text-danger"></span>
+                      class="text-danger small"></span>
+
             </div>
 
             <div class="mb-3">
+
                 <label asp-for="Password" class="form-label">
                     Contraseña
                 </label>
@@ -50,33 +184,39 @@
                        autocomplete="current-password" />
 
                 <span asp-validation-for="Password"
-                      class="text-danger"></span>
+                      class="text-danger small"></span>
+
             </div>
 
-            <div class="form-check mb-3">
+            <div class="form-check mb-4">
+
                 <input asp-for="RememberMe"
                        class="form-check-input" />
 
                 <label asp-for="RememberMe"
-                       class="form-check-label">
+                       class="form-check-label text-muted">
                     Recordar mi sesión
                 </label>
+
             </div>
 
-            <button type="submit"
-                    class="btn btn-primary w-100">
+            <button type="submit" class="login-submit">
                 Iniciar sesión
             </button>
 
         </form>
 
-        <div class="text-center mt-4">
-            <small class="text-muted">
-                HUELLITAS - Gestión veterinaria
-            </small>
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="login-back-link">
+            ← Volver a la página de bienvenida
+        </a>
+
+        <div class="login-footer">
+            HUELLITAS · Sistema de Gestión Veterinaria
         </div>
 
-    </div>
+    </section>
 
 </div>
 
